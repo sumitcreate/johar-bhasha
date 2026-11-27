@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Johar Bhasha — Learn Ho, Mundari, Oraon &amp; Santali</title>
+<meta name="theme-color" content="#2f5d3a">
+<meta name="description" content="Learn Ho, Mundari, Oraon (Kurukh) and Santali — Jharkhand's tribal languages — for English and Hindi speakers.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Ol+Chiki:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --leaf:#2f5d3a; --leaf2:#3f7a4c; --clay:#b5532e; --clay2:#d26a3f; --tur:#e3a72f;
+  --cream:#f7f1e3; --paper:#fffaf0; --ink:#2a2118; --mute:#7a6a58; --line:#e6dcc6;
+  --ok:#2f8a4a; --bad:#c0392b;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Noto Sans","Noto Sans Devanagari","Noto Sans Ol Chiki",system-ui,sans-serif;}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+.ol{font-family:"Noto Sans Ol Chiki","Noto Sans",sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+input,select,textarea{font:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--leaf);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 0 0;}
+.hrow{display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.2px;flex:1;display:flex;align-items:center;gap:8px}
+.brand small{font-weight:600;opacity:.75;font-size:11px;display:block;letter-spacing:.4px}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.langbar{display:flex;gap:6px;margin:10px 0 0;overflow-x:auto}
+.langbtn{flex:1;background:rgba(255,255,255,.1);color:#fff;border-radius:12px 12px 0 0;padding:9px 4px;font-weight:700;font-size:13px;white-space:nowrap}
+.langbtn.on{background:var(--cream);color:var(--leaf)}
+.sohrai{height:8px;background:
+  repeating-linear-gradient(135deg,var(--clay) 0 6px,transparent 6px 12px),
+  repeating-linear-gradient(45deg,var(--tur) 0 6px,transparent 6px 12px);opacity:.85}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:flex}
+nav button{flex:1;background:none;padding:9px 2px 8px;color:var(--mute);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .i{font-size:20px;line-height:1}
+nav button.on{color:var(--clay)}
+.badge{background:var(--clay);color:#fff;border-radius:999px;font-size:10px;padding:0 6px;margin-left:2px}
+
+/* generic */
+h2{font-size:20px;margin:18px 0 6px}
+h3{font-size:16px;margin:14px 0 6px}
+.muted{color:var(--mute);font-size:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.btn{background:var(--clay);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px}
+.btn.big{width:100%;padding:15px;font-size:16px}
+.btn.leaf{background:var(--leaf)}
+.btn.ghost{background:transparent;color:var(--clay);border:2px solid var(--clay)}
+.btn.light{background:#efe5cf;color:var(--ink)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrapr{flex-wrap:wrap}
+.grow{flex:1}
+.note{background:#fff3d6;border:1px solid #f0d58f;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45}
+.bar{height:8px;background:#eadfc6;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf2),var(--tur));border-radius:99px}
+
+/* path */
+.level{margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+.lvnum{width:38px;height:38px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:800}
+.level.lock .lvnum{background:#b9ad95}
+.lvtitle{font-weight:800}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.unit{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:left;color:var(--ink);position:relative;min-height:112px;display:flex;flex-direction:column}
+.unit .ic{font-size:26px;line-height:1.1}
+.unit .nm{font-weight:700;font-size:14px;margin:6px 0 2px}
+.unit .ct{font-size:12px;color:var(--mute);flex:1}
+.unit.lock{opacity:.5}
+.unit.done{border-color:var(--leaf2);box-shadow:inset 0 0 0 1px var(--leaf2)}
+.unit .bar{margin-top:8px}
+
+/* lesson */
+.lhead{display:flex;align-items:center;gap:10px;margin:14px 0}
+.x{background:none;font-size:24px;color:var(--mute);padding:0 4px}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 16px;text-align:center;margin:8px 0 14px}
+.olbig{font-size:46px;color:var(--leaf);line-height:1.2}
+.word{font-size:30px;font-weight:800;color:var(--clay);line-height:1.25;word-break:break-word}
+.word2{font-size:17px;color:var(--mute);margin-top:4px}
+.mean{font-size:19px;font-weight:600;margin-top:12px}
+.mean2{font-size:14px;color:var(--mute)}
+.prompt{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin-bottom:10px}
+.opts{display:grid;gap:9px}
+.opt{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;font-size:16px;font-weight:600;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#e5f4e8}
+.opt.bad{border-color:var(--bad);background:#fbe7e4}
+.audrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.aud{background:#efe5cf;color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.aud.ref{background:var(--leaf);color:#fff}
+.aud.rec{background:var(--clay);color:#fff}
+.culture{margin-top:14px;text-align:left;font-size:13px;background:#eef4ea;border-radius:12px;padding:10px;color:#2d4a33}
+.fb{border-radius:14px;padding:12px;margin:10px 0;font-weight:700}
+.fb.ok{background:#e5f4e8;color:var(--ok)}
+.fb.bad{background:#fbe7e4;color:var(--bad)}
+.unv{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.4px;background:#fff3d6;color:#8a5a00;border-radius:6px;padding:2px 6px;vertical-align:middle}
+.ver{background:#e5f4e8;color:var(--ok)}
+
+/* list */
+.li{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .w{font-weight:700;color:var(--clay)}
+.li .m{font-size:13px;color:var(--mute)}
+.ibtn{background:#efe5cf;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;font-size:16px;flex:none}
+.ibtn.has{background:var(--leaf);color:#fff}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(30,20,10,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--paper);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{margin-top:0}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 4px}
+.inp{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.recbig{width:96px;height:96px;border-radius:50%;background:var(--clay);color:#fff;font-size:38px;display:grid;place-items:center;margin:10px auto;box-shadow:0 6px 18px rgba(181,83,46,.35)}
+.recbig.live{animation:pulse 1.1s infinite;background:var(--bad)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}100%{box-shadow:0 0 0 22px rgba(192,57,43,0)}}
+.filebtn{display:block;text-align:center;background:#efe5cf;border-radius:12px;padding:13px;font-weight:700;margin-top:10px;cursor:pointer}
+.filebtn input{display:none}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;font-weight:600;max-width:90vw;text-align:center}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--leaf)}
+.stat span{font-size:11px;color:var(--mute);font-weight:700}
+.seg{display:flex;background:#efe5cf;border-radius:12px;padding:3px}
+.seg button{flex:1;background:none;padding:8px;border-radius:10px;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.alpha{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.alpha div{background:var(--paper);border:1px solid var(--line);border-radius:10px;text-align:center;padding:6px 2px}
+.alpha .c{font-size:26px;color:var(--leaf)}
+.alpha .s{font-size:11px;color:var(--mute)}
+.chip{display:inline-block;font-size:11px;font-weight:700;background:#efe5cf;color:#6b5a3e;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.ansline{min-height:58px;border-bottom:2px solid var(--line);border-top:2px solid var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.tile{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:9px 13px;font-size:17px;font-weight:600;color:var(--ink)}
+.tile.on{border-color:#d9cba9}
+.tile.used{background:#e9e1cd;color:transparent;border-color:#e9e1cd}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--clay);color:var(--leaf)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match>div{display:grid;gap:8px;align-content:start}
+.mt{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:12px 8px;font-size:15px;font-weight:600;min-height:54px;color:var(--ink)}
+.mt.sel{border-color:#5b8def;background:#eaf1fe}
+.mt.ok{border-color:var(--ok);background:#e5f4e8;color:var(--ok);opacity:.55}
+.mt.bad{border-color:var(--bad);background:#fbe7e4;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.fbbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:14px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.fbbar.ok{background:#d7efdc;color:#1f6b36}.fbbar.bad{background:#f8dcd7;color:#9c2a1d}
+.fbbar .btn.big{width:auto}
+.sline{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;transition:box-shadow .2s}
+.sline.now{box-shadow:0 0 0 3px var(--tur)}
+.stext{font-size:20px;font-weight:700;color:var(--clay);line-height:1.6}
+.tw{border-bottom:2px dotted #d7b89a;cursor:pointer;border-radius:4px}
+.tw:active{background:#fff3d6}
+.strans{font-size:14px;color:#2d4a33;background:#eef4ea;border-radius:8px;padding:5px 8px;margin-top:6px}
+.storycard{width:100%;display:block;text-align:left;color:var(--ink)}
+.tip{border-left:4px solid #5b8def}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div class="brand"><span style="font-size:24px">🌿</span><div>Johar Bhasha<small id="tag">HO · MUNDARI · ORAON · SANTALI</small></div></div>
+      <span class="pill" id="streak">🔥 0</span>
+      <span class="pill" id="xp">⭐ 0</span>
+    </div>
+    <div class="langbar" id="langbar"></div>
+  </div>
+</header>
+<div class="sohrai"></div>
+<main class="wrap" id="main"></main>
+<nav><div class="wrap" id="nav"></div></nav>
+<div id="modal"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const LANGS = {
+  ho:  {en:"Ho", hi:"हो", sEn:"Script: Warang Citi (shown here in Roman + Devanagari)", sHi:"लिपि: वारंग चिति (यहाँ रोमन + देवनागरी में)"},
+  mun: {en:"Mundari", hi:"मुंडारी", sEn:"Written here in Roman + Devanagari", sHi:"यहाँ रोमन + देवनागरी में"},
+  kur: {en:"Oraon", hi:"उराँव", sEn:"Kurukh · Script: Tolong Siki (shown here in Roman + Devanagari)", sHi:"कुड़ुख · लिपि: तोलोंग सिकी (यहाँ रोमन + देवनागरी में)"},
+  sat: {en:"Santali", hi:"संथाली", sEn:"Script: Ol Chiki (with Roman + Devanagari)", sHi:"लिपि: ओल चिकी (रोमन + देवनागरी के साथ)"}
+};
+const LEVELS = [
+  {n:1,en:"Basic",hi:"बुनियादी",dEn:"Greetings, numbers, first words",dHi:"अभिवादन, गिनती, पहले शब्द"},
+  {n:2,en:"Elementary",hi:"प्रारंभिक",dEn:"Family, home, food, nature, body, colours",dHi:"परिवार, घर, भोजन, प्रकृति, शरीर, रंग"},
+  {n:3,en:"Intermediate",hi:"मध्यम",dEn:"Actions, sentences, time, the haat, farming",dHi:"क्रियाएँ, वाक्य, समय, हाट, खेती"},
+  {n:4,en:"Advanced",hi:"उन्नत",dEn:"Conversations, festivals, your own phrases",dHi:"बातचीत, त्योहार, आपके अपने वाक्यांश"},
+  {n:5,en:"Fluent",hi:"धाराप्रवाह",dEn:"Elders' stories, songs, free speaking",dHi:"बुज़ुर्गों की कहानियाँ, गीत, खुलकर बोलना"}
+];
+const UNITS = [
+  {id:"ol",lvl:1,only:"sat",ic:"ᱚ",en:"Ol Chiki letters",hi:"ओल चिकी अक्षर"},
+  {id:"g",lvl:1,ic:"🙏",en:"Greetings",hi:"अभिवादन"},
+  {id:"n",lvl:1,ic:"🔢",en:"Numbers 1–10",hi:"गिनती 1–10"},
+  {id:"f",lvl:2,ic:"👪",en:"Family & people",hi:"परिवार और लोग"},
+  {id:"h",lvl:2,ic:"🏡",en:"Home & food",hi:"घर और भोजन"},
+  {id:"a",lvl:2,ic:"🌳",en:"Nature & animals",hi:"प्रकृति और जानवर"},
+  {id:"b",lvl:2,ic:"🖐️",en:"Body",hi:"शरीर"},
+  {id:"co",lvl:2,ic:"🎨",en:"Colours",hi:"रंग"},
+  {id:"v",lvl:3,ic:"🏃",en:"Action words",hi:"क्रिया शब्द"},
+  {id:"s",lvl:3,ic:"💬",en:"Simple sentences",hi:"सरल वाक्य"},
+  {id:"t",lvl:3,ic:"🗓️",en:"Days & time",hi:"दिन और समय"},
+  {id:"m",lvl:3,ic:"🧺",en:"At the haat",hi:"हाट में"},
+  {id:"w",lvl:3,ic:"🌾",en:"Work & farming",hi:"काम और खेती"},
+  {id:"c",lvl:4,ic:"🗣️",en:"First conversation",hi:"पहली बातचीत"},
+  {id:"fe",lvl:4,ic:"🌸",en:"Festivals & culture",hi:"त्योहार और संस्कृति"},
+  {id:"x",lvl:4,ic:"✍️",en:"My phrases",hi:"मेरे वाक्यांश"},
+  {id:"st",lvl:5,ic:"🪘",en:"Elders' stories & songs",hi:"बुज़ुर्गों की कहानियाँ और गीत"}
+];
+// [unit,id,en,hi,{lang:[roman,devanagari,olchiki]},noteEn,noteHi]
+const SEED = [
+ ["g","g1","Greeting — hello / goodbye / thanks","अभिवादन — नमस्ते / विदा / धन्यवाद",{kur:["Johar", "जोहार"],ho:["Johar","जोहार"],mun:["Johar","जोहार"],sat:["Johar","जोहार","ᱡᱚᱦᱟᱨ"]},
+   "Johar is the shared greeting of Jharkhand's Adivasi communities, used for hello, goodbye and respect.","जोहार झारखंड के आदिवासी समुदायों का साझा अभिवादन है — नमस्ते, विदा और सम्मान के लिए।"],
+ ["g","g2","What is your name?","आपका नाम क्या है?",{kur:["Ninghai naame endra?", "निंगहै नामे एन्द्रा?"],ho:["Amaa nutum chikanaa?","अमा नुतुम चिकना?"],mun:["Amaa nutum chikanaa?","अमा नुतुम चिकना?"],sat:["Amak' ñutum do cet' kana?","आमाक् ञुतुम दो चेत् काना?","ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ ᱫᱚ ᱪᱮᱫ ᱠᱟᱱᱟ?"]}],
+ ["g","g3","My name is ___.","मेरा नाम ___ है।",{kur:["Enghai naame ___.", "एंगहै नामे ___।"],ho:["Aingaa nutum ___.","आइंगा नुतुम ___।"],mun:["Aingaa nutum ___.","आइंगा नुतुम ___।"],sat:["Iñak' ñutum do ___ kana.","इञाक् ञुतुम दो ___ काना।","ᱤᱧᱟᱜ ᱧᱩᱛᱩᱢ ᱫᱚ ___ ᱠᱟᱱᱟ ᱾"]}],
+ ["g","g4","How are you?","आप कैसे हैं?",{kur:["Nin ekasan raadin?", "नीन एकसन रादीन?"],ho:["Chilka menaam?","चिलका मेनाम?"],mun:["Chilika menaam?","चिलिका मेनाम?"],sat:["Cet' leka menam?","चेत् लेका मेनाम?","ᱪᱮᱫ ᱞᱮᱠᱟ ᱢᱮᱱᱟᱢ?"]}],
+ ["g","g5","I am well.","मैं ठीक हूँ।",{kur:["Een bes raadan.", "एन बेस रादन।"],ho:["Bugin menaing.","बुगिन मेनाइंग।"],mun:["Bugin menaiñ.","बुगिन मेनाइञ।"],sat:["Bes menaiñ.","बेस मेनाइञ।","ᱵᱮᱥ ᱢᱮᱱᱟᱤᱧ ᱾"]}],
+ ["g","g6","Good","अच्छा",{kur:["bes", "बेस"],ho:["bugin","बुगिन"],mun:["bugin","बुगिन"],sat:["bes","बेस","ᱵᱮᱥ"]}],
+
+ ["n","n1","One (1)","एक (1)",{kur:["ond", "ओंद"],ho:["miyad","मियाद"],mun:["mid","मिद"],sat:["mit'","मित्","ᱢᱤᱫ ᱑"]}],
+ ["n","n2","Two (2)","दो (2)",{kur:["end", "एंद"],ho:["barea","बारिया"],mun:["bar","बार"],sat:["bar","बार","ᱵᱟᱨ ᱒"]}],
+ ["n","n3","Three (3)","तीन (3)",{kur:["mund", "मूंद"],ho:["apea","आपिया"],mun:["api","आपि"],sat:["pe","पे","ᱯᱮ ᱓"]}],
+ ["n","n4","Four (4)","चार (4)",{kur:["naakh", "नाख"],ho:["upunea","उपुनिया"],mun:["upun","उपुन"],sat:["pon","पोन","ᱯᱚᱱ ᱔"]}],
+ ["n","n5","Five (5)","पाँच (5)",{kur:["panche", "पंचे"],ho:["moneya","मोनेया"],mun:["mone","मोने"],sat:["mone","मोणे","ᱢᱚᱬᱮ ᱕"]}],
+ ["n","n6","Six (6)","छह (6)",{kur:["soyye", "सोय्ये"],ho:["turuia","तुरुइया"],mun:["turui","तुरुइ"],sat:["turui","तुरुइ","ᱛᱩᱨᱩᱭ ᱖"]}],
+ ["n","n7","Seven (7)","सात (7)",{kur:["satte", "सत्ते"],ho:["ayea","आयेया"],mun:["ae","आए"],sat:["eae","एयाय","ᱮᱭᱟᱭ ᱗"]}],
+ ["n","n8","Eight (8)","आठ (8)",{kur:["atthe", "अट्ठे"],ho:["irilia","इरिलिया"],mun:["irel","इरल"],sat:["irel","इरल","ᱤᱨᱟᱹᱞ ᱘"]}],
+ ["n","n9","Nine (9)","नौ (9)",{kur:["naiye", "नइये"],ho:["area","आरेया"],mun:["are","आरे"],sat:["are","आरे","ᱟᱨᱮ ᱙"]}],
+ ["n","n10","Ten (10)","दस (10)",{kur:["dasse", "दस्से"],ho:["gelea","गेलेया"],mun:["gel","गेल"],sat:["gel","गेल","ᱜᱮᱞ ᱑᱐"]}],
+
+ ["f","f1","Mother","माँ",{kur:["aayo", "आयो"],ho:["enga","एंगा"],mun:["enga","एंगा"],sat:["ayo","आयो","ᱟᱭᱳ"]}],
+ ["f","f2","Father","पिता",{kur:["babas", "बाबस"],ho:["apu","आपु"],mun:["apu","आपु"],sat:["baba","बाबा","ᱵᱟᱵᱟ"]}],
+ ["f","f3","Elder brother","बड़ा भाई",{kur:["dadas", "दादस"],ho:["dada","दादा"],mun:["dada","दादा"],sat:["dada","दादा","ᱫᱟᱫᱟ"]}],
+ ["f","f4","Sister","बहन",{ho:["misi","मिसि"],mun:["misi","मिसि"],sat:["misera","मिसेरा","ᱢᱤᱥᱮᱨᱟ"]}],
+ ["f","f5","Child","बच्चा",{kur:["khadd", "खद्द"],ho:["hon","होन"],mun:["hon","होन"],sat:["hopon","होपोन","ᱦᱚᱯᱚᱱ"]}],
+ ["f","f6","Person / human","व्यक्ति / मनुष्य",{kur:["aal", "आल"],ho:["ho","हो"],mun:["horo","होड़ो"],sat:["hor","होड़","ᱦᱚᱲ"]},
+   "The names Ho, Horo and Hor all mean 'human being' — each community calls itself 'the people'.","हो, होड़ो और होड़ — तीनों का अर्थ है 'मनुष्य'। हर समुदाय खुद को 'लोग' कहता है।"],
+
+ ["h","h1","Water","पानी",{kur:["ammu", "अम्मू"],ho:["da'","दा'"],mun:["da'","दा'"],sat:["dak'","दाक्","ᱫᱟᱜ"]}],
+ ["h","h2","Cooked rice / meal","भात / भोजन",{kur:["mandi", "मंडी"],ho:["mandi","मांडी"],mun:["mandi","मांडी"],sat:["daka","दाका","ᱫᱟᱠᱟ"]}],
+ ["h","h3","House / home","घर",{kur:["erpa", "एड़पा"],ho:["oa'","ओवा'"],mun:["ora'","ओड़ा'"],sat:["orak'","ओड़ाक्","ᱚᱲᱟᱜ"]}],
+ ["h","h4","Fire","आग",{kur:["chichch", "चिच्च"],ho:["sengel","सेंगेल"],mun:["sengel","सेंगेल"],sat:["sengel","सेंगेल","ᱥᱮᱝᱜᱮᱞ"]}],
+ ["h","h5","Village","गाँव",{kur:["padda", "पड़्डा"],ho:["hatu","हातु"],mun:["hatu","हातु"],sat:["ato","आतो","ᱟᱛᱳ"]}],
+ ["h","h6","Road / path","रास्ता",{kur:["dahra", "दहरा"],ho:["hora","होरा"],mun:["hora","होरा"],sat:["hor","होर","ᱦᱚᱨ"]},
+   "In Santali, hor (ᱦᱚᱨ) = road but hoṛ (ᱦᱚᱲ) = person. Listen for the ṛ.","संथाली में होर (ᱦᱚᱨ) = रास्ता, पर होड़ (ᱦᱚᱲ) = व्यक्ति। 'ड़' की ध्वनि पर ध्यान दें।"],
+
+ ["a","a1","Sun","सूरज",{kur:["biri", "बिड़ी"],ho:["singi","सिंगी"],mun:["singi","सिंगी"],sat:["siñ cando","सिञ चांदो","ᱥᱤᱧ ᱪᱟᱸᱫᱳ"]}],
+ ["a","a2","Moon","चाँद",{kur:["chando", "चांदो"],ho:["chandu","चांदु"],mun:["chandu","चांदु"],sat:["ñinda cando","ञिंदा चांदो","ᱧᱤᱫᱟ ᱪᱟᱸᱫᱳ"]}],
+ ["a","a3","Tree","पेड़",{kur:["mann", "मन्न"],ho:["daru","दारु"],mun:["daru","दारु"],sat:["dare","दारे","ᱫᱟᱨᱮ"]}],
+ ["a","a4","Dog","कुत्ता",{kur:["alla", "अल्ला"],ho:["seta","सेता"],mun:["seta","सेता"],sat:["seta","सेता","ᱥᱮᱛᱟ"]}],
+ ["a","a5","Fish","मछली",{kur:["ins", "इन्स"],ho:["hai","हाई"],mun:["hai","हाई"],sat:["hako","हाको","ᱦᱟᱠᱳ"]}],
+ ["a","a6","Bird","चिड़िया",{ho:["oe","ओए"],mun:["oe","ओए"],sat:["cẽṛẽ","चेंड़ें","ᱪᱮᱸᱲᱮᱸ"]}],
+
+ ["v","v1","To eat","खाना",{kur:["onna (on-)", "ओन्ना (ओन-)"],ho:["jom","जोम"],mun:["jom","जोम"],sat:["jom","जोम","ᱡᱚᱢ"]}],
+ ["v","v2","To drink","पीना",{kur:["onna (on-)", "ओन्ना (ओन-)"],ho:["nu","नु"],mun:["nu","नु"],sat:["ñu","ञु","ᱧᱩ"]}],
+ ["v","v3","To go","जाना",{kur:["kaala (kal-)", "काला (कल-)"],ho:["sen","सेन"],mun:["sen","सेन"],sat:["calak'","चालाक्","ᱪᱟᱞᱟᱜ"]}],
+ ["v","v4","To come","आना",{kur:["barna (bar-)", "बरना (बर-)"],ho:["hiju","हिजु"],mun:["hiju","हिजु"],sat:["hec'","हेच्","ᱦᱮᱡ"]}],
+ ["v","v5","To sleep","सोना",{ho:["giti","गिति"],mun:["giti","गिति"],sat:["gitic'","गितिच्","ᱜᱤᱛᱤᱡ"]}],
+ ["v","v6","To speak","बोलना",{kur:["kachhnakhna", "कच्छनखना"],ho:["kaji","काजि"],mun:["kaji","काजि"],sat:["roṛ","रोड़","ᱨᱚᱲ"]}],
+
+ ["s","s1","Eat rice. (please eat)","भात खाओ।",{kur:["Mandi ona.", "मंडी ओना।"],ho:["Mandi jomeme.","मांडी जोमेमे।"],mun:["Mandi jomeme.","मांडी जोमेमे।"],sat:["Daka jom me.","दाका जोम मे।","ᱫᱟᱠᱟ ᱡᱚᱢ ᱢᱮ ᱾"]}],
+ ["s","s2","Drink water.","पानी पियो।",{kur:["Ammu ona.", "अम्मू ओना।"],ho:["Da' nume.","दा' नुमे।"],mun:["Da' nume.","दा' नुमे।"],sat:["Dak' ñu me.","दाक् ञु मे।","ᱫᱟᱜ ᱧᱩ ᱢᱮ ᱾"]}],
+ ["s","s3","Come here.","यहाँ आओ।",{kur:["Isan bara.", "इसन बरा।"],ho:["Netare hijume.","नेतारे हिजुमे।"],mun:["Netare hijume.","नेतारे हिजुमे।"],sat:["Nonde hec' me.","नोंडे हेच् मे।","ᱱᱚᱸᱰᱮ ᱦᱮᱡ ᱢᱮ ᱾"]}],
+ ["s","s4","I am going home.","मैं घर जा रहा हूँ।",{kur:["Een erpa kaadan.", "एन एड़पा कादन।"],ho:["Aing oa' sen tanaing.","आइंग ओवा' सेन तनाइंग।"],mun:["Aiñ ora' sen tanaiñ.","आइञ ओड़ा' सेन तनाइञ।"],sat:["Iñ orak' calak' kana.","इञ ओड़ाक् चालाक् काना।","ᱤᱧ ᱚᱲᱟᱜ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ ᱾"]}],
+ ["s","s5","Where is your village?","आपका गाँव कहाँ है?",{kur:["Ninghai padda ekase?", "निंगहै पड़्डा एकसे?"],ho:["Amaa hatu okonre?","अमा हातु ओकोनरे?"],mun:["Amaa hatu okoyre?","अमा हातु ओकोयरे?"],sat:["Amak' ato do okare?","आमाक् आतो दो ओकारे?","ᱟᱢᱟᱜ ᱟᱛᱳ ᱫᱚ ᱚᱠᱟᱨᱮ?"]}],
+
+ ["c","c1","A: Greetings!","क: जोहार!",{kur:["Johar!", "जोहार!"],ho:["Johar!","जोहार!"],mun:["Johar!","जोहार!"],sat:["Johar!","जोहार!","ᱡᱚᱦᱟᱨ!"]}],
+ ["c","c2","B: Greetings! How are you?","ख: जोहार! आप कैसे हैं?",{kur:["Johar! Nin ekasan raadin?", "जोहार! नीन एकसन रादीन?"],ho:["Johar! Chilka menaam?","जोहार! चिलका मेनाम?"],mun:["Johar! Chilika menaam?","जोहार! चिलिका मेनाम?"],sat:["Johar! Cet' leka menam?","जोहार! चेत् लेका मेनाम?","ᱡᱚᱦᱟᱨ! ᱪᱮᱫ ᱞᱮᱠᱟ ᱢᱮᱱᱟᱢ?"]}],
+ ["c","c3","A: I'm well. What is your name?","क: मैं ठीक हूँ। आपका नाम क्या है?",{kur:["Een bes raadan. Ninghai naame endra?", "एन बेस रादन। निंगहै नामे एन्द्रा?"],ho:["Bugin menaing. Amaa nutum chikanaa?","बुगिन मेनाइंग। अमा नुतुम चिकना?"],mun:["Bugin menaiñ. Amaa nutum chikanaa?","बुगिन मेनाइञ। अमा नुतुम चिकना?"],sat:["Bes menaiñ. Amak' ñutum do cet' kana?","बेस मेनाइञ। आमाक् ञुतुम दो चेत् काना?","ᱵᱮᱥ ᱢᱮᱱᱟᱤᱧ ᱾ ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ ᱫᱚ ᱪᱮᱫ ᱠᱟᱱᱟ?"]}],
+ ["c","c4","B: My name is Birsa. Where is your village?","ख: मेरा नाम बिरसा है। आपका गाँव कहाँ है?",{kur:["Enghai naame Birsa. Ninghai padda ekase?", "एंगहै नामे बिरसा। निंगहै पड़्डा एकसे?"],ho:["Aingaa nutum Birsa. Amaa hatu okonre?","आइंगा नुतुम बिरसा। अमा हातु ओकोनरे?"],mun:["Aingaa nutum Birsa. Amaa hatu okoyre?","आइंगा नुतुम बिरसा। अमा हातु ओकोयरे?"],sat:["Iñak' ñutum do Birsa kana. Amak' ato do okare?","इञाक् ञुतुम दो बिरसा काना। आमाक् आतो दो ओकारे?","ᱤᱧᱟᱜ ᱧᱩᱛᱩᱢ ᱫᱚ ᱵᱤᱨᱥᱟ ᱠᱟᱱᱟ ᱾ ᱟᱢᱟᱜ ᱟᱛᱳ ᱫᱚ ᱚᱠᱟᱨᱮ?"]}],
+ ["b","b1","Head","सिर",{ho:["bo'","बो'"],mun:["bo'","बो'"],kur:["kuk","कुक"],sat:["bohok'","बोहोक्","ᱵᱚᱦᱚᱜ"]}],
+ ["b","b2","Eye","आँख",{ho:["med","मेद"],mun:["med","मेद"],kur:["khann","खन्न"],sat:["met'","मेत्","ᱢᱮᱫ"]}],
+ ["b","b3","Ear","कान",{ho:["lutur","लुतुर"],mun:["lutur","लुतुर"],kur:["khebda","खेबदा"],sat:["lutur","लुतुर","ᱞᱩᱛᱩᱨ"]}],
+ ["b","b4","Nose","नाक",{ho:["mu","मु"],mun:["mu","मु"],sat:["mu","मु","ᱢᱩ"]}],
+ ["b","b5","Hand","हाथ",{ho:["ti","ति"],mun:["ti","ति"],kur:["khekkha","खेक्खा"],sat:["ti","ति","ᱛᱤ"]}],
+ ["b","b6","Leg / foot","पैर",{ho:["kata","काटा"],mun:["kata","काटा"],kur:["khedd","खेद्द"],sat:["janga","जांगा","ᱡᱟᱝᱜᱟ"]}],
+ ["b","b7","Teeth","दाँत",{ho:["data","दाता"],mun:["data","दाता"],kur:["pall","पल्ल"],sat:["data","दाता","ᱫᱟᱛᱟ"]}],
+ ["b","b8","Blood","खून",{ho:["mayom","मायोम"],mun:["mayom","मायोम"],sat:["mayam","मायाम","ᱢᱟᱭᱟᱢ"]}],
+
+ ["co","co1","White","सफ़ेद",{ho:["pundi","पुंडी"],mun:["pundi","पुंडी"],sat:["pund","पुंड","ᱯᱩᱸᱰ"]}],
+ ["co","co2","Black","काला",{ho:["hende","हेंदे"],mun:["hende","हेंदे"],sat:["hende","हेंदे","ᱦᱮᱸᱫᱮ"]}],
+ ["co","co3","Red","लाल",{ho:["ara'","आरा'"],mun:["ara'","आरा'"],sat:["arak'","आराक्","ᱟᱨᱟᱜ"]}],
+ ["co","co4","Yellow / turmeric","पीला / हल्दी",{ho:["sasang","सासांग"],mun:["sasang","सासांग"],sat:["sasang","सासांग","ᱥᱟᱥᱟᱝ"]},
+   "Yellow is named after turmeric (sasang), which is used in weddings and rituals.","पीले रंग का नाम हल्दी (सासांग) से है, जो शादी और अनुष्ठानों में इस्तेमाल होती है।"],
+
+ ["t","t1","Today","आज",{ho:["tising","तिसिंग"],mun:["tising","तिसिंग"],kur:["inna","इन्ना"],sat:["teheñ","तेहेञ","ᱛᱮᱦᱮᱧ"]}],
+ ["t","t2","Tomorrow","आने वाला कल",{ho:["gapa","गापा"],mun:["gapa","गापा"],sat:["gapa","गापा","ᱜᱟᱯᱟ"]}],
+ ["t","t3","Yesterday","बीता हुआ कल",{ho:["hola","होला"],mun:["hola","होला"],sat:["hola","होला","ᱦᱚᱞᱟ"]},
+   "Unlike Hindi 'kal', these languages have separate words for yesterday (hola) and tomorrow (gapa).","हिंदी 'कल' के उलट, यहाँ बीते कल (होला) और आने वाले कल (गापा) के अलग शब्द हैं।"],
+ ["t","t4","Night","रात",{ho:["nida","निदा"],mun:["nida","निदा"],sat:["ñinda","ञिंदा","ᱧᱤᱫᱟ"]}],
+ ["t","t5","Year","साल",{ho:["sirma","सिरमा"],mun:["sirma","सिरमा"],sat:["serma","सेरमा","ᱥᱮᱨᱢᱟ"]}],
+
+ ["m","m1","Weekly market (haat)","हाट",{ho:["hat","हाट"],mun:["hat","हाट"],kur:["hat","हाट"],sat:["hat","हाट","ᱦᱟᱴ"]}],
+ ["m","m2","Money","पैसा",{ho:["taka","टाका"],mun:["taka","टाका"],sat:["taka","टाका","ᱴᱟᱠᱟ"]}],
+ ["m","m3","How much?","कितना?",{ho:["Chimin?","चिमिन?"],mun:["Chimin?","चिमिन?"],sat:["Tinak'?","तिनाक्?","ᱛᱤᱱᱟᱜ?"]}],
+ ["m","m4","To buy","ख़रीदना",{ho:["kirin","किरिञ"],mun:["kirin","किरिञ"],sat:["kiriñ","किरिञ","ᱠᱤᱨᱤᱧ"]}],
+ ["m","m5","To sell","बेचना",{ho:["akirin","आकिरिञ"],mun:["akirin","आकिरिञ"],sat:["akiriñ","आकिरिञ","ᱟᱠᱤᱨᱤᱧ"]},
+   "Selling is built from buying: a- + kiriñ, literally 'make someone buy'.","बेचना, ख़रीदने से बना है: आ- + किरिञ, यानी 'किसी से ख़रीदवाना'।"],
+ ["m","m6","Salt","नमक",{ho:["bulung","बुलुंग"],mun:["bulung","बुलुंग"],kur:["bekh","बेख"],sat:["buluñ","बुलुञ","ᱵᱩᱞᱩᱧ"]}],
+ ["m","m7","Oil","तेल",{ho:["sunum","सुनुम"],mun:["sunum","सुनुम"],sat:["sunum","सुनुम","ᱥᱩᱱᱩᱢ"]}],
+
+ ["w","w1","Work","काम",{ho:["kami","कामी"],mun:["kami","कामी"],sat:["kami","कामी","ᱠᱟᱢᱤ"]}],
+ ["w","w2","Paddy field","धान का खेत",{ho:["loyong","लोयोंग"],mun:["loyong","लोयोंग"],kur:["khall","खल्ल"],sat:["khet","खेत","ᱠᱷᱮᱛ"]}],
+ ["w","w3","Paddy (rice plant)","धान",{ho:["baba","बाबा"],mun:["baba","बाबा"],kur:["khess","खेस्स"],sat:["horo","होड़ो","ᱦᱚᱲᱚ"]},
+   "In Ho and Mundari, baba means paddy. Father is apu.","हो और मुंडारी में 'बाबा' का अर्थ धान है। पिता को 'आपु' कहते हैं।"],
+ ["w","w4","Plough","हल",{ho:["nayel","नायेल"],mun:["nayel","नायेल"],sat:["nahel","नाहेल","ᱱᱟᱦᱮᱞ"]}],
+ ["w","w5","Cattle","मवेशी",{ho:["uri'","उरी'"],mun:["uri'","उरी'"],kur:["oy","ओय"],sat:["gai","गाई","ᱜᱟᱭ"]}],
+
+ ["fe","fe1","Festival","त्योहार",{ho:["porob","पोरोब"],mun:["parab","परब"],kur:["parab","परब"],sat:["parab","परब","ᱯᱟᱨᱟᱵ"]}],
+ ["fe","fe2","Flower","फूल",{ho:["ba","बा"],mun:["ba","बा"],kur:["pump","पुम्प"],sat:["baha","बाहा","ᱵᱟᱦᱟ"]}],
+ ["fe","fe3","Sarhul (spring flower festival)","सरहुल",{ho:["Ba Porob","बा पोरोब"],mun:["Ba Parab","बा परब"],kur:["Khaddi","खद्दी"],sat:["Baha","बाहा","ᱵᱟᱦᱟ"]},
+   "Sarhul welcomes the new year when the sal trees flower. Its name in each language means 'flower festival'.","सरहुल साल के पेड़ों में फूल आने पर नए साल का स्वागत है। हर भाषा में इसके नाम का अर्थ 'फूलों का पर्व' है।"],
+ ["fe","fe4","Karam festival","करम पर्व",{ho:["Karam","करम"],mun:["Karam","करम"],kur:["Karma","करमा"],sat:["Karam","करम","ᱠᱟᱨᱟᱢ"]}],
+ ["fe","fe5","Sohrai (cattle & harvest festival)","सोहराय",{ho:["Sohrai","सोहराय"],mun:["Sohrai","सोहराय"],kur:["Sohrai","सोहराय"],sat:["Sohrae","सोहराय","ᱥᱚᱦᱨᱟᱭ"]}],
+ ["fe","fe6","Song","गीत",{ho:["durang","दुरंग"],mun:["durang","दुरंग"],kur:["dandi","डंडी"],sat:["seren'","सेरेञ","ᱥᱮᱨᱮᱧ"]}],
+ ["fe","fe7","Dance","नाच",{ho:["susun","सुसुन"],mun:["susun","सुसुन"],sat:["enec'","एनेच्","ᱮᱱᱮᱡ"]}],
+ ["fe","fe8","Mandar drum","मांदर",{ho:["dumang","दुमंग"],mun:["dumang","दुमंग"],kur:["mandar","मांदर"],sat:["tumdak'","तुमदाक्","ᱛᱩᱢᱫᱟᱜ"]}]
+];
+// Ol Chiki alphabet: [char, name, sound, devanagari]
+const OLC = [["ᱚ","la","ɔ","ऑ"],["ᱛ","at","t","त"],["ᱜ","ag","g","ग"],["ᱝ","ang","ṅ","ङ"],["ᱞ","al","l","ल"],["ᱟ","laa","a","आ"],
+ ["ᱠ","aak","k","क"],["ᱡ","aaj","j","ज"],["ᱢ","aam","m","म"],["ᱣ","aaw","w","व"],["ᱤ","li","i","इ"],["ᱥ","is","s","स"],
+ ["ᱦ","ih","h","ह"],["ᱧ","iny","ñ","ञ"],["ᱨ","ir","r","र"],["ᱩ","lu","u","उ"],["ᱪ","uch","c","च"],["ᱫ","ud","d","द"],
+ ["ᱬ","unn","ṇ","ण"],["ᱭ","uy","y","य"],["ᱮ","le","e","ए"],["ᱯ","ep","p","प"],["ᱰ","edd","ḍ","ड"],["ᱱ","en","n","न"],
+ ["ᱲ","err","ṛ","ड़"],["ᱳ","lo","o","ओ"],["ᱴ","ott","ṭ","ट"],["ᱵ","ob","b","ब"],["ᱶ","ov","w̃","वँ"],["ᱷ","oh","h (aspirate)","ह (महाप्राण)"]];
+const PROMPTS = [
+ {l:1,en:"Greet someone and tell them your name",hi:"किसी का अभिवादन करें और अपना नाम बताएं"},
+ {l:1,en:"Count from one to ten",hi:"एक से दस तक गिनें"},
+ {l:2,en:"Introduce your family members",hi:"अपने परिवार के सदस्यों का परिचय दें"},
+ {l:2,en:"Describe your village or town",hi:"अपने गाँव या शहर का वर्णन करें"},
+ {l:3,en:"Say what you ate and drank today",hi:"आज आपने क्या खाया-पिया, बताएं"},
+ {l:3,en:"Describe your way from home to work",hi:"घर से काम तक का रास्ता बताएं"},
+ {l:4,en:"Ask a shopkeeper for things at the haat (weekly market)",hi:"हाट में दुकानदार से सामान माँगें"},
+ {l:4,en:"Talk about a festival — Sarhul, Karam or Sohrai",hi:"किसी त्योहार के बारे में बोलें — सरहुल, करम या सोहराय"},
+ {l:5,en:"Retell a story an elder told you",hi:"किसी बुज़ुर्ग से सुनी कहानी फिर से सुनाएं"},
+ {l:5,en:"Speak for two minutes about your day without switching to Hindi",hi:"बिना हिंदी बोले दो मिनट अपने दिन के बारे में बोलें"},
+ {l:5,en:"Explain your work to a village elder",hi:"गाँव के बुज़ुर्ग को अपना काम समझाएं"}
+];
+const DIALECTS = {
+  ho:["Kolhan (Chaibasa)","Saraikela-Kharsawan","Odisha (Keonjhar / Mayurbhanj)"],
+  mun:["Hasada'","Naguri","Kera'","Tamaria"],
+  kur:["Ranchi / Gumla","Lohardaga / Latehar","Chhattisgarh (Jashpur / Surguja)","Odisha (Sundargarh)"],
+  sat:["Santal Pargana (Dumka)","East Singhbhum (Jamshedpur)","West Bengal","Odisha (Mayurbhanj)"]
+};
+const MUNDA = ["ho","mun","sat"];
+// Grammar tips. rows: [label en, label hi, {lang: form}]
+const TIPS = [
+ {id:"sound", units:["g"], langs:MUNDA, ic:"👄", en:"Checked sounds ( ' )", hi:"रुकी हुई ध्वनियाँ ( ' )",
+  bEn:"Words like dak' (water) and mit' (one) end in a 'checked' sound: your mouth closes for k, t, c or p, but no air is let out. It's like stopping just before finishing the letter. The apostrophe ( ' ) marks it. Ho and Mundari often write da' where Santali writes dak'.",
+  bHi:"दाक् (पानी) और मित् (एक) जैसे शब्द 'रुकी हुई' ध्वनि पर खत्म होते हैं: मुँह क, त, च या प के लिए बंद होता है, पर हवा बाहर नहीं निकलती — जैसे अक्षर पूरा करने से ठीक पहले रुक जाना। ( ' ) चिह्न इसे दिखाता है। हो और मुंडारी में अक्सर 'दा'' लिखा जाता है जहाँ संथाली में 'दाक्'।"},
+ {id:"kursound", units:["g"], langs:["kur"], ic:"👄", en:"Kurukh sounds", hi:"कुड़ुख की ध्वनियाँ",
+  bEn:"The kh in khann (eye) and khekkha (hand) is a throaty sound made at the back of the mouth, like the Urdu ख़. Double letters (mann, khall) are held a little longer than single ones.",
+  bHi:"खन्न (आँख) और खेक्खा (हाथ) का 'ख' गले के पीछे से निकलने वाली ध्वनि है, जैसे उर्दू का ख़। दोहरे अक्षर (मन्न, खल्ल) एकल अक्षरों से थोड़ा लंबे बोले जाते हैं।"},
+ {id:"pron", units:["g","f"], langs:MUNDA, ic:"👥", en:"Two kinds of 'we', and 'two people'", hi:"दो तरह का 'हम' और 'दो लोग'",
+  bEn:"These languages have separate words for 'we, including you' and 'we, not including you'. They also have a separate form for exactly two people (the dual), which Hindi and English don't have.",
+  bHi:"इन भाषाओं में 'हम (आप सहित)' और 'हम (आपको छोड़कर)' के अलग शब्द हैं। साथ ही ठीक दो लोगों के लिए अलग रूप (द्विवचन) है, जो हिंदी और अंग्रेज़ी में नहीं है।",
+  rows:[["I","मैं",{ho:"aiñ",mun:"aiñ",sat:"iñ"}],["we two (not you)","हम दो (आपके बिना)",{ho:"aliñ",mun:"aliñ",sat:"aliñ"}],["we two (you and I)","हम दो (आप और मैं)",{ho:"alaŋ",mun:"alaŋ",sat:"alaŋ"}],
+   ["we all (not you)","हम सब (आपके बिना)",{ho:"ale",mun:"ale",sat:"ale"}],["we all (with you)","हम सब (आप सहित)",{ho:"abu",mun:"abu",sat:"abo"}],
+   ["you","तुम/आप",{ho:"am",mun:"am",sat:"am"}],["you two","तुम दोनों",{ho:"aben",mun:"aben",sat:"aben"}],["you all","तुम सब",{ho:"ape",mun:"ape",sat:"ape"}],
+   ["he / she","वह",{ho:"ini",mun:"ini",sat:"uni"}],["they two","वे दोनों",{ho:"inkin",mun:"inkin",sat:"unkin"}],["they","वे",{ho:"inko",mun:"inku",sat:"unko"}]]},
+ {id:"kurpron", units:["g","f"], langs:["kur"], ic:"👥", en:"Two kinds of 'we'", hi:"दो तरह का 'हम'",
+  bEn:"Like Tamil and other Dravidian languages, Kurukh has one word for 'we, including you' (nām) and another for 'we, not including you' (ēm).",
+  bHi:"तमिल और दूसरी द्रविड़ भाषाओं की तरह, कुड़ुख में 'हम (आप सहित)' के लिए नाम और 'हम (आपके बिना)' के लिए एम है।",
+  rows:[["I","मैं",{kur:"ēn"}],["we (not you)","हम (आपके बिना)",{kur:"ēm"}],["we (with you)","हम (आप सहित)",{kur:"nām"}],["you","तुम",{kur:"nīn"}],["you all","तुम सब",{kur:"nīm"}],
+   ["he","वह (पुरुष)",{kur:"ās"}],["she / it","वह (स्त्री / वस्तु)",{kur:"ād"}],["they (people)","वे (लोग)",{kur:"ār"}]]},
+ {id:"kurgender", units:["f"], langs:["kur"], ic:"⚖️", en:"'Male' and 'not male'", hi:"'पुरुष' और 'अ-पुरुष'",
+  bEn:"Kurukh sorts words into 'male' and 'everything else'. Women, animals and things share the same forms: ād means both 'she' and 'it'.",
+  bHi:"कुड़ुख शब्दों को 'पुरुष' और 'बाकी सब' में बाँटती है। स्त्री, जानवर और वस्तुएँ एक जैसे रूप लेते हैं: 'आद' का अर्थ 'वह (स्त्री)' और 'यह/वह (वस्तु)' दोनों है।"},
+ {id:"plural", units:["f","a"], langs:MUNDA, ic:"🐕", en:"One, two, many: -kin and -ko", hi:"एक, दो, अनेक: -किन और -को",
+  bEn:"For living beings, add -kin for exactly two and -ko for three or more: seta (dog) → setakin (two dogs) → setako (dogs). In Mundari the plural is -ko or -ku depending on dialect. These endings mainly go on people and animals.",
+  bHi:"जीवों के लिए ठीक दो के लिए -किन और तीन या ज़्यादा के लिए -को जोड़ें: सेता (कुत्ता) → सेताकिन (दो कुत्ते) → सेताको (कुत्ते)। मुंडारी में बोली के अनुसार बहुवचन -को या -कु होता है। ये प्रत्यय मुख्यतः लोगों और जानवरों पर लगते हैं।"},
+ {id:"count", units:["n"], langs:MUNDA, ic:"🔢", en:"Counting in twenties", hi:"बीस-बीस में गिनती",
+  bEn:"Traditional counting goes in twenties: 20 is isi in Santali and hisi in Ho and Mundari. 40 is 'two twenties' (bar isi / bar hisi). Many speakers now use Hindi numbers above ten, so learn both.",
+  bHi:"पारंपरिक गिनती बीस-बीस में होती है: 20 को संथाली में 'इसी' और हो-मुंडारी में 'हिसी' कहते हैं। 40 = 'दो बीस' (बार इसी / बार हिसी)। आजकल कई लोग दस से ऊपर हिंदी गिनती बोलते हैं — दोनों सीखें।"},
+ {id:"kurcount", units:["n"], langs:["kur"], ic:"🔢", en:"Native and borrowed numbers", hi:"मूल और उधार ली गई संख्याएँ",
+  bEn:"Kurukh's own numbers are ond, end, mund and naakh (1–4). From five onward, Kurukh uses forms taken from Hindi and Sadri (panche, soyye, satte…).",
+  bHi:"कुड़ुख की अपनी संख्याएँ ओंद, एंद, मूंद, नाख (1–4) हैं। पाँच से आगे हिंदी/सादरी से लिए रूप चलते हैं (पंचे, सोय्ये, सत्ते…)।"},
+ {id:"order", units:["s","c"], langs:["ho","mun","sat","kur"], ic:"🔀", en:"The verb comes last", hi:"क्रिया अंत में आती है",
+  bEn:"Like Hindi, the verb comes at the end and the object comes before it. 'Eat rice' is rice + eat: Daka jom me (Santali), Mandi jomeme (Ho, Mundari), Mandi ona (Kurukh). It matches Hindi 'भात खाओ'.",
+  bHi:"हिंदी की तरह क्रिया अंत में और कर्म उससे पहले आता है। 'भात खाओ' = भात + खाओ: दाका जोम मे (संथाली), मांडी जोमेमे (हो, मुंडारी), मंडी ओना (कुड़ुख)।"},
+ {id:"imper", units:["v","s"], langs:MUNDA, ic:"👉", en:"Telling one, two or many people", hi:"एक, दो या कई लोगों को कहना",
+  bEn:"A command changes with how many people you're speaking to, using the same endings as am / aben / ape: jom-me (you eat), jom-ben (you two eat), jom-pe (you all eat). Ho and Mundari often say jomeme for 'eat!'.",
+  bHi:"आदेश इस पर बदलता है कि कितने लोगों से कह रहे हैं — वही अंत जो आम / आबेन / आपे में हैं: जोम-मे (तुम खाओ), जोम-बेन (तुम दोनों खाओ), जोम-पे (तुम सब खाओ)। हो और मुंडारी में अक्सर 'जोमेमे' कहते हैं।"}
+];
+function tipsFor(lang, unit){ return TIPS.filter(t => t.langs.includes(lang) && (!unit || t.units.includes(unit))); }
+function tipHtml(t, lang){
+  const rows = t.rows ? `<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:14px">${t.rows.filter(r=>r[2][lang]).map(r=>`<tr style="border-top:1px solid var(--line)">
+    <td style="padding:6px 4px;color:var(--mute)">${esc(T(r[0],r[1]))}</td><td style="padding:6px 4px;font-weight:700;color:var(--clay);text-align:right">${esc(r[2][lang])}</td></tr>`).join("")}</table>` : "";
+  return `<div class="card tip"><div class="row"><span style="font-size:24px">${t.ic}</span><b class="grow">${esc(T(t.en,t.hi))}</b><span class="unv" style="background:#e8eefb;color:#2c4f9e">💡 ${T("GRAMMAR","व्याकरण")}</span></div>
+    <p style="margin:8px 0 0;line-height:1.5;font-size:14.5px">${esc(T(t.bEn,t.bHi))}</p>${rows}
+    <p class="muted" style="margin:8px 0 0;font-size:12px">${T("Patterns can differ by village and dialect. Check examples with a speaker.","गाँव और बोली के अनुसार रूप बदल सकते हैं। उदाहरण किसी वक्ता से जाँच लें।")}</p></div>`;
+}
+
+const INTERVALS = [0, 1, 2, 4, 8, 16].map(d => d*86400000); // box -> days
+
+/* ===================== STATE ===================== */
+const DEF = {ui:"en", lang:"sat", view:"path", xp:0, streak:0, last:"", today:"", todayXp:0, goal:30, openAll:false,
+  srs:{}, edits:{}, custom:[], diary:[], wordsUnit:"g", stories:[], tips:{}, myDial:{}, sound:true, learnTab:"stories", showTr:true};
+let S = load();
+function load(){ try{ const v = JSON.parse(localStorage.getItem("jb_state")||"null"); return Object.assign({}, DEF, v||{}); }catch(e){ return Object.assign({}, DEF); } }
+function save(){ S.savedAt = Date.now(); try{ localStorage.setItem("jb_state", JSON.stringify(S)); }catch(e){} scheduleSync(); }
+
+/* ===================== CLOUD SAVE (your Claude account) ===================== */
+// Words, corrections and progress are kept in your private space in the artifact's store, so they survive the
+// app clearing its browser storage and appear on every device. Voice recordings stay on the device (IndexedDB).
+let CDB = null, UID = null, SYNC = {on:false, busy:false, again:false, sent:{}, stateJson:"", tm:null, err:""};
+const CHUNK = 150;
+function scheduleSync(){ if(!CDB) return; clearTimeout(SYNC.tm); SYNC.tm = setTimeout(syncNow, 1200); }
+function stateJson(){ const o = Object.assign({}, S); delete o.custom; delete o.view; delete o.savedAt; return JSON.stringify(o); }
+async function syncNow(){
+  if(!CDB) return; if(SYNC.busy){ SYNC.again = true; return; }
+  SYNC.busy = true;
+  try{
+    const col = CDB.collection("data/users/" + UID);
+    const sj = stateJson();
+    if(sj !== SYNC.stateJson){ await col.doc("state").set({v:1, t:S.savedAt||Date.now(), state:sj}); SYNC.stateJson = sj; }
+    const want = {};
+    for(let i=0; i*CHUNK < S.custom.length; i++) want["words_"+i] = JSON.stringify(S.custom.slice(i*CHUNK, (i+1)*CHUNK));
+    for(const [k,j] of Object.entries(want)) if(SYNC.sent[k] !== j){ await col.doc(k).set({j}); SYNC.sent[k] = j; }
+    for(const k of Object.keys(SYNC.sent)) if(!(k in want)){ await col.doc(k).delete(); delete SYNC.sent[k]; }
+    SYNC.err = "";
+  }catch(e){
+    const c = e && e.code;
+    SYNC.err = c === "quota_exceeded" ? T("Cloud storage is full — export a backup.","क्लाउड भंडारण भरा है — बैकअप निर्यात करें।")
+      : T("Couldn't save to your account just now — saved on this device; will retry.","अभी खाते में सहेजा नहीं जा सका — इस डिवाइस पर सहेजा; फिर प्रयास होगा।");
+    if(c === "revoked" || c === "not_granted" || c === "capability_disabled"){ CDB = null; SYNC.on = false; }
+    else if(c === "unavailable" || c === "resource_exhausted"){ setTimeout(syncNow, 8000); }
+  }
+  SYNC.busy = false;
+  if(SYNC.again){ SYNC.again = false; syncNow(); }
+}
+async function cloudInit(){
+  try{
+    if(!window.claude) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if(!db || !user) return;
+    const id = await user.id(); if(!id) return;
+    const col = db.collection("data/users/" + id);
+    const snap = await Promise.race([col.get(), new Promise((_, r) => setTimeout(() => r({code:"timeout"}), 10000))]);
+    let st = null; const chunks = [];
+    for(const d of snap.docs){ const x = d.data() || {};
+      if(d.id === "state") st = x;
+      else if(d.id.startsWith("words_")){ SYNC.sent[d.id] = x.j; chunks.push([+d.id.slice(6), x.j]); } }
+    let cloudWords = [];
+    chunks.sort((a,b)=>a[0]-b[0]).forEach(([,j]) => { try{ cloudWords = cloudWords.concat(JSON.parse(j)); }catch(e){} });
+    const localNewer = (S.savedAt||0) > ((st && st.t) || 0);
+    if(st && st.state){
+      SYNC.stateJson = st.state;
+      if(!localNewer){ try{ const cs = JSON.parse(st.state); S = Object.assign({}, DEF, cs, {view:S.view, custom:S.custom, savedAt:st.t}); }catch(e){} }
+    }
+    // merge words from this device and the account; nothing is dropped
+    const m = new Map(), k = w => (w.lang||"") + ":" + w.id;
+    const first = localNewer ? S.custom : cloudWords, second = localNewer ? cloudWords : S.custom;
+    first.forEach(w => m.set(k(w), w)); second.forEach(w => { if(!m.has(k(w))) m.set(k(w), w); });
+    S.custom = [...m.values()];
+    CDB = db; UID = id; SYNC.on = true;
+    try{ localStorage.setItem("jb_state", JSON.stringify(S)); }catch(e){}
+    await syncNow();
+    render();
+  }catch(e){ SYNC.on = false; }
+}
+document.addEventListener("visibilitychange", () => { if(document.hidden && CDB){ clearTimeout(SYNC.tm); syncNow(); } });
+window.addEventListener("pagehide", () => { if(CDB){ clearTimeout(SYNC.tm); syncNow(); } });
+function syncBadge(){
+  return SYNC.on ? `<span class="unv ver">☁️ ${T("SAVED TO YOUR CLAUDE ACCOUNT","आपके CLAUDE खाते में सहेजा")}</span>${SYNC.err?` <span class="muted">${esc(SYNC.err)}</span>`:""}`
+    : `<span class="unv">📱 ${T("SAVED ON THIS DEVICE ONLY — EXPORT A BACKUP","सिर्फ़ इसी डिवाइस पर — बैकअप लें")}</span>`;
+}
+const T = (en, hi) => S.ui === "hi" ? hi : en;
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+/* ===================== AUDIO STORE (IndexedDB) ===================== */
+const MEM = new Map(); let DB = null; const HAS = new Set();
+function idbOpen(){ return new Promise(res => { try{ const r = indexedDB.open("johar_bhasha", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("audio");
+  r.onsuccess = () => { DB = r.result; res(); }; r.onerror = () => res(); }catch(e){ res(); } }); }
+function tx(mode){ return DB.transaction("audio", mode).objectStore("audio"); }
+function aPut(k, blob){ HAS.add(k); return new Promise(res => { if(!DB){ MEM.set(k, blob); return res(); }
+  try{ const r = tx("readwrite").put(blob, k); r.onsuccess = () => res(); r.onerror = () => { MEM.set(k, blob); res(); }; }catch(e){ MEM.set(k, blob); res(); } }); }
+function aGet(k){ return new Promise(res => { if(MEM.has(k)) return res(MEM.get(k)); if(!DB) return res(null);
+  try{ const r = tx("readonly").get(k); r.onsuccess = () => res(r.result||null); r.onerror = () => res(null); }catch(e){ res(null); } }); }
+function aDel(k){ HAS.delete(k); MEM.delete(k); return new Promise(res => { if(!DB) return res(); try{ const r = tx("readwrite").delete(k); r.onsuccess = () => res(); r.onerror = () => res(); }catch(e){ res(); } }); }
+function aKeys(){ return new Promise(res => { if(!DB) return res([...MEM.keys()]); try{ const r = tx("readonly").getAllKeys(); r.onsuccess = () => res(r.result||[]); r.onerror = () => res([]); }catch(e){ res([]); } }); }
+let curAudio = null;
+async function play(k){
+  const b = await aGet(k);
+  if(!b){ toast(T("No recording yet","अभी कोई रिकॉर्डिंग नहीं")); return; }
+  try{ if(curAudio){ curAudio.pause(); } curAudio = new Audio(URL.createObjectURL(b)); await curAudio.play(); }
+  catch(e){ toast(T("Could not play audio","ऑडियो नहीं चल सका")); }
+}
+
+/* ===================== ITEMS ===================== */
+function unitsFor(lang){ return UNITS.filter(u => !u.only || u.only === lang); }
+function items(lang, unit){
+  let out = [];
+  if(unit === "ol"){
+    if(lang !== "sat") return [];
+    out = OLC.map((c,i) => ({id:"ol"+i, unit:"ol", en:"Sound: "+c[2], hi:"ध्वनि: "+c[3], r:c[1], d:c[3], s:c[0], letter:true}));
+  } else {
+    for(const it of SEED){ if(it[0] !== unit) continue; const f = it[4][lang]; if(!f) continue;
+      out.push({id:it[1], unit, en:it[2], hi:it[3], r:f[0], d:f[1]||"", s:f[2]||"", nEn:it[5]||"", nHi:it[6]||""}); }
+  }
+  out = out.map(o => { const e = S.edits[lang+":"+o.id]; return e ? Object.assign({}, o, e) : o; }).filter(o => !o.hidden);
+  for(const c of S.custom){ if(c.lang === lang && c.unit === unit) out.push(Object.assign({custom:true}, c)); }
+  return out;
+}
+function mine(lang){ return unitsFor(lang).filter(u=>u.id!=="ol").flatMap(u => items(lang,u.id)).filter(o => o.custom); }
+function pool(lang, unit){ if(unit && unit.startsWith("__story:")){ const st = storiesFor(lang).find(x => x.id === unit.slice(8)); return st ? storyItems(st) : []; }
+  return unit === "__mine" ? mine(lang) : unit === "__all" ? allItems(lang) : items(lang, unit); }
+function allItems(lang){ return unitsFor(lang).flatMap(u => items(lang, u.id)); }
+const key = (lang,id) => lang+":"+id;
+const boxOf = (lang,id) => (S.srs[key(lang,id)]||{}).b||0;
+function unitProg(lang, unit){ const its = items(lang, unit); if(!its.length) return null;
+  return its.reduce((a,o) => a + Math.min(boxOf(lang,o.id),4), 0) / (4*its.length); }
+function levelProg(lang, lvl){ const ps = unitsFor(lang).filter(u => u.lvl === lvl).map(u => unitProg(lang,u.id)).filter(p => p !== null);
+  return ps.length ? ps.reduce((a,b)=>a+b,0)/ps.length : 1; }
+function levelOpen(lang, lvl){ if(S.openAll || lvl === 1) return true; return levelOpen(lang, lvl-1) && levelProg(lang, lvl-1) >= 0.6; }
+function dueItems(lang){ const now = Date.now(); return unitsFor(lang)
+  .flatMap(u => items(lang,u.id).filter(o => o.custom || levelOpen(lang,u.lvl))).filter(o => { const s = S.srs[key(lang,o.id)]; return s && s.b > 0 && s.due <= now; }); }
+function mainWord(o){ return S.ui === "hi" ? (o.d || o.r) : o.r; }
+function subWord(o){ return S.ui === "hi" ? (o.d ? o.r : "") : o.d; }
+const meaning = o => S.ui === "hi" ? (o.hi || o.en) : (o.en || o.hi);
+const meaning2 = o => S.ui === "hi" ? o.en : o.hi;
+
+/* ===================== XP / STREAK ===================== */
+function addXp(n){
+  const t = todayStr();
+  if(S.today !== t){ const y = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    S.streak = (S.last === y || S.last === t) ? S.streak : 0; S.today = t; S.todayXp = 0; }
+  if(S.last !== t){ S.streak = (S.streak||0) + 1; S.last = t; }
+  S.xp += n; S.todayXp += n; save(); hdr();
+}
+function grade(lang, id, ok){
+  const k = key(lang,id); const s = S.srs[k] || {b:0, due:0};
+  s.b = ok ? Math.min(5, s.b+1) : Math.max(1, s.b-1);
+  s.due = Date.now() + (ok ? INTERVALS[s.b] : 0); S.srs[k] = s; save();
+}
+
+/* ===================== SHELL ===================== */
+function hdr(){
+  document.getElementById("xp").textContent = "⭐ " + S.xp;
+  const live = S.last === todayStr() || S.last === new Date(Date.now()-86400000).toISOString().slice(0,10);
+  document.getElementById("streak").textContent = "🔥 " + (live ? S.streak : 0);
+  document.getElementById("langbar").innerHTML = Object.keys(LANGS).map(l =>
+    `<button class="langbtn ${S.lang===l?"on":""}" onclick="setLang('${l}')">${T(LANGS[l].en, LANGS[l].hi)}</button>`).join("");
+  const due = dueItems(S.lang).length;
+  const navs = [["path","🧭",T("Path","पाठ")],["review","🔁",T("Review","दोहराएँ"), due],["stories","📖",T("Stories","कहानी")],["speak","🎙️",T("Speak","बोलें")],["words","📖",T("Words","शब्द")],["settings","⚙️",T("More","और")]];
+  document.getElementById("nav").innerHTML = navs.map(n =>
+    `<button class="${S.view===n[0]||(S.view==='unit'&&n[0]==='path')||(S.view==='import'&&n[0]==='words')||(S.view==='story'&&n[0]==='stories')?"on":""}" onclick="go('${n[0]}')"><span class="i">${n[1]}</span><span>${n[2]}${n[3]?`<span class="badge">${n[3]}</span>`:""}</span></button>`).join("");
+}
+function setLang(l){ S.lang = l; if(S.view === "lesson") S.view = "path"; if(!S.wordsUnit.startsWith("__") && !unitsFor(l).find(u=>u.id===S.wordsUnit)) S.wordsUnit = "g"; save(); render(); }
+function go(v){ S.view = v; save(); render(); window.scrollTo(0,0); }
+const M = () => document.getElementById("main");
+function render(){ hdr(); ({path:vPath, unit:vUnit, lesson:vLesson, review:vReview, speak:vSpeak, words:vWords, settings:vSettings, import:vImport, stories:vStories, story:vStory}[S.view] || vPath)(); }
+function toast(m){ const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(()=>d.remove(), 2200); }
+
+/* ===================== PATH ===================== */
+function vPath(){
+  const L = S.lang, goalPct = Math.min(1, S.todayXp/S.goal) * (S.today === todayStr() ? 1 : 0);
+  let h = `<div class="card" style="margin-top:14px"><div class="row"><div class="grow"><b>${T("Today's goal","आज का लक्ष्य")}</b>
+    <div class="muted">${S.today===todayStr()?S.todayXp:0} / ${S.goal} XP · ${T(LANGS[L].sEn, LANGS[L].sHi)}</div></div>
+    <button class="btn sm" onclick="continueNext()">${T("Continue ▶","जारी रखें ▶")}</button></div>
+    <div class="bar" style="margin-top:10px"><i style="width:${goalPct*100}%"></i></div></div>`;
+  const my = mine(L);
+  if(my.length){ const nw = my.filter(o=>boxOf(L,o.id)===0).length, ms = my.filter(o=>boxOf(L,o.id)>=4).length;
+    h += `<div class="card" style="border-color:var(--leaf2)"><div class="row"><div style="font-size:28px">📥</div><div class="grow"><b>${T("My added words","मेरे जोड़े गए शब्द")}</b>
+      <div class="muted">${my.length} ${T("words","शब्द")} · ${nw} ${T("new","नए")} · ${ms} ${T("mastered","पक्के")}</div></div></div>
+      <div class="bar" style="margin:10px 0"><i style="width:${my.length?Math.round(my.reduce((a,o)=>a+Math.min(boxOf(L,o.id),4),0)/(4*my.length)*100):0}%"></i></div>
+      <div class="row"><button class="btn leaf grow" onclick="startLesson('__mine')">${nw?T("Learn new words","नए शब्द सीखें"):T("Practise","अभ्यास करें")}</button>
+      <button class="btn light" onclick="S.wordsUnit='__mine';go('words')">${T("View list","सूची देखें")}</button></div></div>`; }
+  if(L === "kur") h += `<div class="culture" style="margin-top:0">🌿 ${T("Oraon people call their language Kurukh. Unlike Ho, Mundari and Santali (Munda family), Kurukh is a Dravidian language, related to Tamil and Kannada. One verb, on-, means both 'eat' and 'drink'. Its own script, Tolong Siki, is not yet on phones, so Roman and Devanagari are used here.","उराँव लोग अपनी भाषा को कुड़ुख कहते हैं। हो, मुंडारी और संथाली (मुंडा परिवार) के विपरीत कुड़ुख एक द्रविड़ भाषा है — तमिल और कन्नड़ से जुड़ी। एक ही क्रिया 'ओन-' का अर्थ 'खाना' और 'पीना' दोनों है। इसकी लिपि तोलोंग सिकी अभी फ़ोन पर उपलब्ध नहीं, इसलिए यहाँ रोमन और देवनागरी है।")}</div>`;
+  for(const lv of LEVELS){
+    const open = levelOpen(L, lv.n), us = unitsFor(L).filter(u => u.lvl === lv.n);
+    h += `<div class="level ${open?"":"lock"}"><div class="lvnum">${open?lv.n:"🔒"}</div><div><div class="lvtitle">${T(lv.en,lv.hi)}</div>
+      <div class="muted">${T(lv.dEn,lv.dHi)}${open?"":" · "+T("Unlocks at 60% of previous level","पिछले स्तर का 60% पूरा होने पर खुलेगा")}</div></div></div><div class="units">`;
+    for(const u of us){
+      const its = items(L,u.id), p = unitProg(L,u.id);
+      h += `<button class="unit ${open?"":"lock"} ${p!==null&&p>=.99?"done":""}" ${open?`onclick="openUnit('${u.id}')"`:""}>
+        <div class="ic ${u.id==='ol'?'ol':''}">${u.ic}</div><div class="nm">${T(u.en,u.hi)}</div>
+        <div class="ct">${its.length ? its.length+" "+T("items","आइटम") : T("Add from a speaker","वक्ता से जोड़ें")}</div>
+        ${p!==null?`<div class="bar"><i style="width:${Math.round(p*100)}%"></i></div>`:""}</button>`;
+    }
+    h += `</div>`;
+  }
+  h += `<p class="note" style="margin-top:20px">⚠️ ${T("Starter words are a draft for learning. Spellings vary by village and dialect — have a native speaker check them in <b>Words</b>, record their voice, and mark them ✔ verified.","शुरुआती शब्द सीखने के लिए प्रारूप हैं। गाँव और बोली के अनुसार वर्तनी बदलती है — <b>शब्द</b> में किसी मूल वक्ता से जाँच करवाएँ, उनकी आवाज़ रिकॉर्ड करें और ✔ सत्यापित करें।")}</p>`;
+  M().innerHTML = h;
+}
+function continueNext(){
+  if(dueItems(S.lang).length){ startReview(); return; }
+  for(const u of unitsFor(S.lang)){ if(!levelOpen(S.lang,u.lvl)) break; const p = unitProg(S.lang,u.id); if(p!==null && p < .99){ startLesson(u.id); return; } }
+  go("speak");
+}
+let CUR_UNIT = null, WQ = "", WD = "";
+function openUnit(id){ CUR_UNIT = id; S.view = "unit"; render(); window.scrollTo(0,0); }
+function vUnit(){
+  const L = S.lang, u = UNITS.find(x => x.id === CUR_UNIT); if(!u){ go("path"); return; }
+  const its = items(L,u.id), p = unitProg(L,u.id);
+  let h = `<div class="lhead"><button class="x" onclick="go('path')">←</button><h2 style="margin:0" class="grow">${u.ic} ${T(u.en,u.hi)}</h2></div>`;
+  if(its.length){
+    h += `<div class="card"><div class="row"><div class="grow"><b>${Math.round((p||0)*100)}% ${T("mastered","सीखा")}</b><div class="muted">${its.length} ${T("items","आइटम")} · ${LEVELS[u.lvl-1][S.ui]}</div></div></div>
+      <div class="bar" style="margin:10px 0 12px"><i style="width:${(p||0)*100}%"></i></div>
+      <button class="btn big" onclick="startLesson('${u.id}')">${T("Start lesson","पाठ शुरू करें")}</button></div>`;
+  }
+  h += tipsFor(L, u.id).map(t => tipHtml(t, L)).join("");
+  if(u.id === "ol"){
+    h += `<h3>${T("The Ol Chiki alphabet","ओल चिकी वर्णमाला")}</h3><p class="muted">${T("Created by Pandit Raghunath Murmu in 1925. Vowels: ᱚ ᱟ ᱤ ᱩ ᱮ ᱳ","1925 में पंडित रघुनाथ मुर्मू द्वारा रचित। स्वर: ᱚ ᱟ ᱤ ᱩ ᱮ ᱳ")}</p>
+      <div class="alpha ol">${OLC.map(c=>`<div><div class="c">${c[0]}</div><div class="s">${c[1]} · ${S.ui==='hi'?c[3]:c[2]}</div></div>`).join("")}</div>`;
+  } else if(its.length){
+    h += `<div class="card">${its.map(o => liHtml(o,false)).join("")}</div>`;
+  }
+  if(u.id === "x" || u.id === "st" || !its.length){
+    h += `<div class="note" style="margin-top:12px">${u.id==="st"
+      ? T("Fluency comes from real voices. Sit with an elder, record a short story, song or proverb line by line, write it down, and add each line here. Then practise shadowing it until you can say it with them.","धाराप्रवाह असली आवाज़ों से आती है। किसी बुज़ुर्ग के साथ बैठें, छोटी कहानी, गीत या कहावत को पंक्ति-दर-पंक्ति रिकॉर्ड करें, लिखें और हर पंक्ति यहाँ जोड़ें। फिर साथ-साथ बोलने का अभ्यास करें।")
+      : T("Add the phrases you need for your own life — at work, the haat, with family. Ask a speaker to say each one and record it.","अपनी ज़िंदगी के लिए ज़रूरी वाक्यांश जोड़ें — काम पर, हाट में, परिवार के साथ। किसी वक्ता से बुलवाकर रिकॉर्ड करें।")}</div>
+      <button class="btn big leaf" style="margin-top:10px" onclick="editItem(null,'${u.id}')">＋ ${T("Add a line","पंक्ति जोड़ें")}</button>
+      <button class="btn big" style="margin-top:8px" onclick="openImport('${u.id}')">📄 ${T("Import from PDF / page scans","PDF / पन्नों के स्कैन से जोड़ें")}</button>`;
+  }
+  M().innerHTML = h;
+}
+function liHtml(o, edit, showUnit){
+  const L = S.lang, rk = "ref:"+key(L,o.id);
+  return `<div class="li"><div class="grow">${o.s&&!o.letter?`<div class="ol" style="color:var(--leaf)">${esc(o.s)}</div>`:""}
+    <div class="w">${o.letter?`<span class="ol" style="font-size:22px">${esc(o.s)}</span> `:""}${esc(mainWord(o))} ${dialChip(o)} ${o.verified?`<span class="unv ver">✔ ${T("VERIFIED","सत्यापित")}</span>`:""}</div>
+    <div class="m">${esc(subWord(o))}${subWord(o)?" · ":""}${esc(meaning(o))}${showUnit?` · <span style="color:var(--leaf)">${(u=>u?T(u.en,u.hi):"")(UNITS.find(u=>u.id===o.unit))}</span>`:""}${o.custom&&boxOf(L,o.id)===0?` · <b style="color:var(--clay)">${T("new","नया")}</b>`:""}</div></div>
+    <button class="ibtn ${HAS.has(rk)?"has":""}" onclick="${HAS.has(rk)?`play('${rk}')`:`recRef('${o.id}')`}" title="speaker">${HAS.has(rk)?"🔊":"🎙"}</button>
+    ${edit?`<button class="ibtn" onclick="editItem('${o.id}','${o.unit}')">✎</button>`:""}</div>`;
+}
+
+/* ===================== LESSON ENGINE ===================== */
+let LS = null;
+function startLesson(unit){
+  const L = S.lang, its = pool(L,unit); if(!its.length){ if(unit.startsWith('__')) go('words'); else openUnit(unit); return; }
+  const fresh = its.filter(o => boxOf(L,o.id) === 0).slice(0,6);
+  LS = {mode:"lesson", unit, phase: fresh.length ? "learn" : "quiz", learn:fresh, li:0, qs:[], qi:0, ok:0, xp:0, combo:0};
+  if(!fresh.length) LS.qs = buildQs(its, unit === "ol" ? 10 : 8);
+  S.tips = S.tips || {}; const tp = tipsFor(L, unit).find(t => !S.tips[L+":"+t.id]);
+  if(tp){ LS.tip = tp; LS.after = LS.phase; LS.phase = "tip"; }
+  S.view = "lesson"; render(); window.scrollTo(0,0);
+}
+function startReview(){
+  const due = dueItems(S.lang); if(!due.length){ toast(T("Nothing due — great!","कुछ बाकी नहीं — बढ़िया!")); return; }
+  LS = {mode:"review", unit:null, phase:"quiz", learn:[], li:0, qs:buildQs(due, 12), qi:0, ok:0, xp:0, combo:0};
+  S.view = "lesson"; render(); window.scrollTo(0,0);
+}
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function distractors(o, n){
+  const L = S.lang, same = items(L, o.unit).filter(x => x.id !== o.id);
+  let rest = allItems(L).filter(x => x.id !== o.id && x.unit !== o.unit && !!x.letter === !!o.letter);
+  const m = meaning(o), w = mainWord(o);
+  const pool = shuffle(same).concat(shuffle(rest)).filter(x => meaning(x) !== m && mainWord(x) !== w);
+  const seen = new Set(), out = [];
+  for(const x of pool){ const kk = meaning(x)+"|"+mainWord(x); if(seen.has(kk)) continue; seen.add(kk); out.push(x); if(out.length >= n) break; }
+  return out;
+}
+function vLesson(){
+  if(!LS){ go("path"); return; }
+  const total = LS.learn.length + LS.qs.length, doneN = (LS.phase==="learn" ? LS.li : LS.learn.length + LS.qi);
+  let h = `<div class="lhead"><button class="x" onclick="quitLesson()">✕</button><div class="bar grow"><i style="width:${Math.round(doneN/Math.max(1,total)*100)}%"></i></div>
+    <span class="muted"><b>${Math.min(doneN+1,total)}/${total}</b></span></div>`;
+  if(LS.phase === "tip") h += `<div class="prompt" style="text-align:center">💡 ${T("Before you start","शुरू करने से पहले")}</div>${tipHtml(LS.tip, S.lang)}
+    <button class="btn big" onclick="S.tips[S.lang+':'+LS.tip.id]=1;save();LS.phase=LS.after;render()">${T("Got it — start →","समझ गया — शुरू करें →")}</button>`;
+  else if(LS.phase === "learn") h += learnCard();
+  else if(LS.phase === "quiz") h += quizCard();
+  else h += doneCard();
+  M().innerHTML = h;
+}
+function wordBlock(o, big){
+  return `${o.s?`<div class="${o.letter?"olbig":""} ol" style="${o.letter?"":"font-size:22px;color:var(--leaf)"}">${esc(o.s)}</div>`:""}
+    <div class="word" style="${big?"":"font-size:24px"}">${esc(mainWord(o))}</div>${subWord(o)?`<div class="word2">${esc(subWord(o))}</div>`:""}`;
+}
+function audioRow(o, withMine){
+  const L = S.lang, rk = "ref:"+key(L,o.id), mk = "me:"+key(L,o.id);
+  return `<div class="audrow">
+    ${HAS.has(rk)?`<button class="aud ref" onclick="play('${rk}')">🔊 ${T("Speaker","वक्ता")}</button>`:`<button class="aud" onclick="recRef('${o.id}',true)">🎙 ${T("Add speaker voice","वक्ता की आवाज़ जोड़ें")}</button>`}
+    ${withMine?`<button class="aud rec" onclick="recMine('${o.id}')">🎙 ${T("Record me","मुझे रिकॉर्ड करें")}</button>
+    ${HAS.has(mk)?`<button class="aud" onclick="play('${mk}')">▶ ${T("My voice","मेरी आवाज़")}</button>`:""}`:""}</div>`;
+}
+function learnCard(){
+  const o = LS.learn[LS.li];
+  return `<div class="prompt" style="text-align:center">✨ ${T("New","नया")} ${o.verified?"":`<span class="unv">${T("UNVERIFIED","असत्यापित")}</span>`}</div>
+    <div class="qcard">${wordBlock(o,true)}<div class="mean">${esc(meaning(o))}</div><div class="mean2">${esc(meaning2(o)||"")}</div>
+    ${audioRow(o,true)}
+    ${(o.nEn||o.nHi)?`<div class="culture">🌿 ${esc(T(o.nEn,o.nHi))}</div>`:""}
+    ${o.dial?`<div style="margin-top:10px">${dialChip(o)}</div>`:""}
+    ${(v=>v.length?`<div class="culture" style="background:#f3efe4;color:var(--ink)">🗺️ ${T("Other forms","दूसरे रूप")}: ${v.map(x=>`<b>${esc(mainWord(x))}</b>${x.dial?` (${esc(x.dial)})`:` (${T("common","सामान्य")})`}`).join(", ")}</div>`:"")(variantsOf(o))}</div>
+    <p class="muted" style="text-align:center">${T("Say it aloud 3 times. Record yourself and compare with the speaker.","इसे 3 बार ज़ोर से बोलें। खुद को रिकॉर्ड करें और वक्ता से मिलाएँ।")}</p>
+    <button class="btn big" onclick="nextLearn()">${T("Got it →","समझ गया →")}</button>`;
+}
+function nextLearn(){
+  const o = LS.learn[LS.li], k = key(S.lang,o.id);
+  if(!S.srs[k] || !S.srs[k].b) S.srs[k] = {b:1, due:Date.now()};
+  addXp(2); LS.xp += 2; LS.li++;
+  if(LS.li >= LS.learn.length){ LS.phase = "quiz"; LS.qs = buildQs(pool(S.lang, LS.unit).filter(x => boxOf(S.lang,x.id) > 0), LS.unit==="ol"?10:8); if(!LS.qs.length) LS.phase = "done"; }
+  render(); window.scrollTo(0,0);
+}
+function pick(i){ const q = LS.qs[LS.qi]; if(q.ans) return; q.pick = i; q.ans = true; q.ok = q.opts[i].id === q.o.id; finishQ(q); }
+function reveal(){ LS.qs[LS.qi].rev = true; render(); }
+function selfGrade(ok){ const q = LS.qs[LS.qi]; q.ans = true; q.ok = ok; finishQ(q); }
+function nextQ(){ LS.qi++; if(LS.qi >= LS.qs.length) LS.phase = "done"; render(); window.scrollTo(0,0); }
+function doneCard(){
+  const n = LS.qs.length, pct = n ? Math.round(LS.ok/n*100) : 100;
+  const emoji = pct >= 80 ? "🌟" : pct >= 50 ? "🌱" : "💪";
+  return `<div class="qcard"><div style="font-size:56px">${emoji}</div><div class="word" style="color:var(--leaf)">${T("Lesson complete!","पाठ पूरा!")}</div>
+    <div class="stat" style="margin-top:16px"><div><b>${LS.ok}/${n}</b><span>${T("CORRECT","सही")}</span></div><div><b>+${LS.xp}</b><span>XP</span></div><div><b>${S.streak}</b><span>${T("DAY STREAK","दिन लगातार")}</span></div></div></div>
+    ${LS.unit?`<button class="btn big" onclick="startLesson('${LS.unit}')">${T("Practise again","फिर से अभ्यास")}</button>`:""}
+    <button class="btn big ghost" style="margin-top:10px" onclick="LS=null;go('path')">${T("Back to path","पाठ पर लौटें")}</button>`;
+}
+function quitLesson(){ LS = null; go(S.view === "lesson" && CUR_UNIT ? "path" : "path"); }
+
+/* ===================== DIALECTS ===================== */
+function dialChip(o){ return o && o.dial ? `<span class="chip">📍 ${esc(o.dial)}</span>` : ""; }
+function variantsOf(o){ const L = S.lang, m = norm(o.en); if(!m) return [];
+  return allItems(L).filter(x => x.id !== o.id && norm(x.en) === m && norm(x.r) !== norm(o.r)); }
+function dialInput(id, val){ const L = S.lang;
+  return `<input class="inp" id="${id}" list="${id}_l" value="${esc(val||"")}" placeholder="${T("Common / not sure","सामान्य / पता नहीं")}">
+    <datalist id="${id}_l">${(DIALECTS[L]||[]).map(d=>`<option value="${esc(d)}">`).join("")}</datalist>`; }
+function myDial(){ return (S.myDial||{})[S.lang] || ""; }
+
+/* ===================== SOUND EFFECTS ===================== */
+let ACX = null;
+function sfx(kind){ if(S.sound === false) return; try{ ACX = ACX || new (window.AudioContext||window.webkitAudioContext)(); const t = ACX.currentTime;
+  const notes = kind === "ok" ? [[660,0],[880,.09]] : kind === "done" ? [[523,0],[659,.1],[784,.2],[1047,.3]] : [[220,0],[180,.12]];
+  for(const [f,d] of notes){ const o = ACX.createOscillator(), g = ACX.createGain(); o.type = kind==="bad"?"triangle":"sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(.18,t+d+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);
+    o.connect(g); g.connect(ACX.destination); o.start(t+d); o.stop(t+d+.2); } }catch(e){} }
+
+/* ===================== EXERCISES (Duolingo-style) ===================== */
+const PUNCT = /^[\s.,!?।॥;:"“”()\-–—]+|[\s.,!?।॥;:"“”()\-–—]+$/g;
+function toks(o){ return String(mainWord(o)||"").split(/\s+/).map(w => w.replace(PUNCT,"")).filter(w => w && w !== "___"); }
+function lev(a, b){ if(a === b) return 0; const m = a.length, n = b.length; if(!m || !n) return m||n; let p = Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){ const c = [i]; for(let j=1;j<=n;j++) c[j] = Math.min(p[j]+1, c[j-1]+1, p[j-1]+(a[i-1]===b[j-1]?0:1)); p = c; } return p[n]; }
+function qTypes(o){
+  const L = S.lang, n = toks(o).length, hasRef = HAS.has("ref:"+key(L,o.id));
+  if(o.letter) return ["mm","mw"];
+  const t = ["mm","mw"];
+  if(n >= 2 && n <= 9){ t.push("tiles","tiles","tiles"); if(n >= 3) t.push("blank","blank"); }
+  if(n <= 3 && !(o.r||"").includes("___")) t.push("type");
+  t.push("speak");
+  if(hasRef){ t.push("listen"); if(n >= 2 && n <= 9) t.push("ltiles"); }
+  return t;
+}
+function buildQs(pool, n){
+  const L = S.lang;
+  const picks = shuffle(pool).sort((a,b) => boxOf(L,a.id) - boxOf(L,b.id)).slice(0, n);
+  let prev = "";
+  const qs = shuffle(picks).map(o => { let t = qTypes(o).filter(x => x !== prev); if(!t.length) t = qTypes(o);
+    const ty = t[Math.floor(Math.random()*t.length)]; prev = ty; return {o, t:ty}; });
+  // one "match the pairs" round per lesson
+  const seenM = new Set(), mset = shuffle(pool).filter(x => { const k = norm(meaning(x))+"|"+norm(mainWord(x)); if(seenM.has(k) || !mainWord(x)) return false; seenM.add(k); return true; })
+    .filter((x,i,a) => a.findIndex(y => norm(meaning(y)) === norm(meaning(x))) === i).slice(0, 5);
+  if(mset.length >= 4 && qs.length >= 3) qs.splice(Math.floor(qs.length/2), 0, {o:mset[0], t:"match", set:mset});
+  return qs;
+}
+function prepQ(q){
+  if(q.ready) return; q.ready = true; const o = q.o;
+  if(q.t === "mm" || q.t === "mw" || q.t === "listen"){ q.opts = shuffle([o].concat(distractors(o,3))); }
+  if(q.t === "tiles" || q.t === "ltiles"){
+    const ans = toks(o), have = new Set(ans.map(norm));
+    const extra = shuffle(allItems(S.lang).filter(x => x.id !== o.id && !x.letter).flatMap(toks)).filter(w => { const k = norm(w); if(!k || have.has(k)) return false; have.add(k); return true; }).slice(0, Math.min(4, Math.max(2, Math.ceil(ans.length/2))));
+    q.bank = shuffle(ans.concat(extra)); q.sel = [];
+  }
+  if(q.t === "blank"){
+    const ws = toks(o); const cand = ws.map((w,i)=>i).filter(i => norm(ws[i]).length > 1);
+    q.bi = cand.length ? cand[Math.floor(Math.random()*cand.length)] : 0; q.words = ws;
+    const right = ws[q.bi], seen = new Set([norm(right)]);
+    const others = shuffle(allItems(S.lang).filter(x => x.id !== o.id && !x.letter).flatMap(toks)).filter(w => { const k = norm(w); if(!k || seen.has(k)) return false; seen.add(k); return true; }).slice(0,3);
+    q.bopts = shuffle([right].concat(others));
+  }
+  if(q.t === "match"){ q.left = shuffle(q.set.map(x => x.id)); q.right = shuffle(q.set.map(x => x.id)); q.done = {}; q.miss = {}; q.ls = null; }
+  if(q.t === "type"){ q.val = ""; }
+}
+function quizCard(){
+  const q = LS.qs[LS.qi], o = q.o, L = S.lang; prepQ(q);
+  const lname = T(LANGS[L].en, LANGS[L].hi);
+  let h = "";
+  if(q.t === "mm" || q.t === "listen"){
+    h += `<div class="prompt">${q.t==="listen"?T("Listen and choose the meaning","सुनें और अर्थ चुनें"):T("What does this mean?","इसका अर्थ क्या है?")}</div>
+      <div class="qcard">${q.t==="listen" && !q.ans ? `<button class="recbig" style="background:var(--leaf)" onclick="play('ref:${key(L,o.id)}')">🔊</button>` : wordBlock(o,true)}</div>
+      <div class="opts">${q.opts.map((x,i)=>`<button class="opt ${q.ans? (x.id===o.id?"ok":(q.pick===i?"bad":"")) :""}" ${q.ans?"disabled":""} onclick="pick(${i})">${esc(meaning(x))}</button>`).join("")}</div>`;
+  } else if(q.t === "mw"){
+    h += `<div class="prompt">${T("Choose the right word","सही शब्द चुनें")}</div>
+      <div class="qcard"><div class="word" style="color:var(--ink);font-size:24px">${esc(meaning(o))}</div></div>
+      <div class="opts">${q.opts.map((x,i)=>`<button class="opt ${q.ans?(x.id===o.id?"ok":(q.pick===i?"bad":"")):""}" ${q.ans?"disabled":""} onclick="pick(${i})">
+        ${x.letter?`<span class="ol" style="font-size:24px">${esc(x.s)}</span> `:""}${esc(mainWord(x))}${subWord(x)?` <span class="muted">· ${esc(subWord(x))}</span>`:""}</button>`).join("")}</div>`;
+  } else if(q.t === "tiles" || q.t === "ltiles"){
+    h += `<div class="prompt">${q.t==="ltiles"?T("Tap what you hear","जो सुनें वह चुनें"):T("Write this in","इसे लिखें —")+" "+(q.t==="ltiles"?"":lname)}</div>
+      <div class="qcard" style="padding:16px">${q.t==="ltiles"?`<button class="recbig" style="background:var(--leaf);width:72px;height:72px;font-size:28px" onclick="play('ref:${key(L,o.id)}')">🔊</button>`:`<div class="word" style="color:var(--ink);font-size:22px">${esc(meaning(o))}</div>`}</div>
+      <div class="ansline">${q.sel.map((bi,k)=>`<button class="tile on" ${q.ans?"disabled":""} onclick="untile(${k})">${esc(q.bank[bi])}</button>`).join("") || `<span class="muted">${T("Tap the words below in order","नीचे के शब्द क्रम से चुनें")}</span>`}</div>
+      <div class="bank">${q.bank.map((w,bi)=>`<button class="tile ${q.sel.includes(bi)?"used":""}" ${q.ans||q.sel.includes(bi)?"disabled":""} onclick="tile(${bi})">${esc(w)}</button>`).join("")}</div>
+      ${q.ans?"":`<button class="btn big" ${q.sel.length?"":"disabled"} onclick="checkTiles()">${T("Check","जाँचें")}</button>`}`;
+  } else if(q.t === "blank"){
+    h += `<div class="prompt">${T("Fill in the missing word","छूटा हुआ शब्द भरें")}</div>
+      <div class="qcard"><div class="word" style="font-size:24px">${q.words.map((w,i)=> i===q.bi ? `<span class="blank">${q.ans?esc(w):"&nbsp;?&nbsp;"}</span>` : esc(w)).join(" ")}</div>
+      <div class="mean" style="font-size:16px">${esc(meaning(o))}</div></div>
+      <div class="opts" style="grid-template-columns:1fr 1fr">${q.bopts.map((w,i)=>`<button class="opt ${q.ans?(norm(w)===norm(q.words[q.bi])?"ok":(q.pick===i?"bad":"")):""}" ${q.ans?"disabled":""} onclick="pickBlank(${i})" style="text-align:center">${esc(w)}</button>`).join("")}</div>`;
+  } else if(q.t === "type"){
+    h += `<div class="prompt">${T("Type this in","इसे टाइप करें —")} ${lname}</div>
+      <div class="qcard"><div class="word" style="color:var(--ink);font-size:24px">${esc(meaning(o))}</div></div>
+      <input class="inp" id="typein" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:18px;padding:14px" value="${esc(q.val)}" ${q.ans?"disabled":""}
+        placeholder="${T("Roman or Devanagari","रोमन या देवनागरी में")}" oninput="LS.qs[LS.qi].val=this.value" onkeydown="if(event.key==='Enter')checkType()">
+      ${q.ans?"":`<button class="btn big" style="margin-top:10px" onclick="checkType()">${T("Check","जाँचें")}</button>`}`;
+  } else if(q.t === "match"){
+    const byId = id => q.set.find(x => x.id === id);
+    h += `<div class="prompt">${T("Tap the matching pairs","जोड़ियाँ मिलाएँ")}</div>
+      <div class="match"><div>${q.left.map(id=>`<button class="mt ${q.done[id]?"ok":""} ${q.ls===id?"sel":""} ${q.flash===id+"L"?"bad":""}" ${q.done[id]?"disabled":""} onclick="mLeft('${id}')">${esc(mainWord(byId(id)))}</button>`).join("")}</div>
+      <div>${q.right.map(id=>`<button class="mt ${q.done[id]?"ok":""} ${q.flash===id+"R"?"bad":""}" ${q.done[id]?"disabled":""} onclick="mRight('${id}')">${esc(meaning(byId(id)))}</button>`).join("")}</div></div>`;
+  } else {
+    h += `<div class="prompt">🎙 ${T("Say it in","इसे बोलें —")} ${lname}</div>
+      <div class="qcard"><div class="word" style="color:var(--ink);font-size:24px">${esc(meaning(o))}</div>
+      ${q.rev?`<div style="margin-top:16px">${wordBlock(o,false)}</div>`:`<p class="muted">${T("Say it aloud (or record), then reveal.","ज़ोर से बोलें (या रिकॉर्ड करें), फिर उत्तर देखें।")}</p>`}
+      <div class="audrow">${q.rev && HAS.has("ref:"+key(L,o.id))?`<button class="aud ref" onclick="play('ref:${key(L,o.id)}')">🔊 ${T("Speaker","वक्ता")}</button>`:""}
+      <button class="aud rec" onclick="recMine('${o.id}')">🎙 ${T("Record me","मुझे रिकॉर्ड करें")}</button>
+      ${HAS.has("me:"+key(L,o.id))?`<button class="aud" onclick="play('me:${key(L,o.id)}')">▶ ${T("My voice","मेरी आवाज़")}</button>`:""}</div></div>`;
+    if(!q.rev) h += `<button class="btn big" onclick="reveal()">${T("Reveal answer","उत्तर देखें")}</button>`;
+    else if(!q.ans) h += `<div class="row"><button class="btn big light grow" onclick="selfGrade(false)">✗ ${T("Not yet","अभी नहीं")}</button><button class="btn big leaf grow" onclick="selfGrade(true)">✓ ${T("I said it right","सही बोला")}</button></div>`;
+  }
+  if(q.ans){
+    const ansTxt = q.t === "match" ? "" : `${esc(mainWord(o))}${subWord(o)?` <span style="opacity:.75">(${esc(subWord(o))})</span>`:""} = ${esc(meaning(o))}`;
+    const hasR = HAS.has("ref:"+key(L,o.id));
+    h += `<div style="height:150px"></div><div class="fbbar ${q.ok?"ok":"bad"}"><div class="wrap">
+      <div class="row"><b class="grow" style="font-size:18px">${q.ok?(q.typo?T("✓ Correct — watch the spelling","✓ सही — वर्तनी देखें"):["✓ "+T("Excellent!","शाबाश!"),"✓ "+T("Correct!","सही!"),"✓ "+T("Nice!","बढ़िया!")][LS.qi%3]):q.t==="match"?T("Almost! Some pairs took a second try — they'll come back in review.","लगभग! कुछ जोड़ियाँ दूसरी बार में बनीं — ये दोहराव में फिर आएँगी।"):T("✗ Correct answer:","✗ सही उत्तर:")}</b>
+      ${LS.combo>=3&&q.ok?`<span class="pill" style="background:rgba(0,0,0,.08)">🔥 ${LS.combo} ${T("in a row","लगातार")}</span>`:""}</div>
+      ${ansTxt && (!q.ok || q.typo || q.t==="tiles" || q.t==="ltiles") ? `<div style="margin:6px 0 2px;font-size:15px">${ansTxt}</div>`:""}
+      <div class="row" style="margin-top:10px">${hasR && q.t!=="match"?`<button class="btn light" onclick="play('ref:${key(L,o.id)}')">🔊</button>`:""}
+      <button class="btn big grow ${q.ok?"leaf":""}" onclick="nextQ()">${T("Continue →","आगे →")}</button></div></div></div>`;
+  }
+  return h;
+}
+function tile(bi){ const q = LS.qs[LS.qi]; if(q.ans || q.sel.includes(bi)) return; q.sel.push(bi); render(); }
+function untile(k){ const q = LS.qs[LS.qi]; if(q.ans) return; q.sel.splice(k,1); render(); }
+function checkTiles(){ const q = LS.qs[LS.qi]; if(q.ans) return; q.ans = true;
+  q.ok = norm(q.sel.map(i=>q.bank[i]).join("")) === norm(toks(q.o).join("")); finishQ(q); }
+function pickBlank(i){ const q = LS.qs[LS.qi]; if(q.ans) return; q.pick = i; q.ans = true; q.ok = norm(q.bopts[i]) === norm(q.words[q.bi]); finishQ(q); }
+function checkType(){ const q = LS.qs[LS.qi]; if(q.ans) return; const el = document.getElementById("typein"); const v = norm(el ? el.value : q.val); q.val = el ? el.value : q.val;
+  if(!v){ toast(T("Type your answer first","पहले उत्तर लिखें")); return; }
+  const o = q.o, targets = [o.r, o.d].map(norm).filter(Boolean);
+  q.ans = true; q.ok = targets.includes(v);
+  if(!q.ok){ const best = Math.min(...targets.map(t => lev(v, t))); if(best === 1 && v.length > 3){ q.ok = true; q.typo = true; } }
+  finishQ(q); }
+function mLeft(id){ const q = LS.qs[LS.qi]; if(q.done[id]) return; q.ls = id; q.flash = null; render(); }
+function mRight(id){ const q = LS.qs[LS.qi]; if(q.done[id]) return;
+  if(!q.ls){ q.flash = null; toast(T("Tap a word on the left first","पहले बाईं ओर का शब्द चुनें")); return; }
+  const l = q.set.find(x => x.id === q.ls), r = q.set.find(x => x.id === id);
+  if(q.ls === id || norm(meaning(l)) === norm(meaning(r))){ q.done[q.ls] = true; q.done[id] = true; q.ls = null; q.flash = null; sfx("ok"); }
+  else { q.miss[q.ls] = true; q.flash = id+"R"; sfx("bad"); }
+  if(q.set.every(x => q.done[x.id])){ q.ans = true; q.ok = !Object.keys(q.miss).length;
+    for(const x of q.set) grade(S.lang, x.id, !q.miss[x.id]);
+    const n = q.ok ? 15 : 6; addXp(n); LS.xp += n; if(q.ok){ LS.ok++; LS.combo++; } else LS.combo = 0; sfx(q.ok?"ok":"bad"); }
+  render(); }
+function finishQ(q){
+  grade(S.lang, q.o.id, q.ok);
+  let n = q.ok ? 10 : 2;
+  if(q.ok){ LS.ok++; LS.combo = (LS.combo||0) + 1; if(LS.combo % 5 === 0){ n += 5; toast("🔥 "+LS.combo+" "+T("in a row! +5 bonus XP","लगातार! +5 बोनस XP")); } } else LS.combo = 0;
+  addXp(n); LS.xp += n; sfx(q.ok ? "ok" : "bad"); render();
+}
+
+/* ===================== STORIES ===================== */
+let CUR_STORY = null;
+function seedStories(L){ const c = items(L, "c"); if(!c.length) return [];
+  return [{id:"seed-c", lang:L, seed:true, title:"Johar! A first meeting", titleHi:"जोहार! पहली मुलाक़ात", lines:c.map(o=>({r:o.r, d:o.d, s:o.s, en:o.en, hi:o.hi}))}]; }
+function storiesFor(L){ return seedStories(L).concat((S.stories||[]).filter(s => s.lang === L)); }
+function getStory(id){ return storiesFor(S.lang).find(s => s.id === id); }
+function storyItems(st){ return st.lines.map((ln,i) => Object.assign({id:"st-"+st.id+"-"+i, unit:"st", story:st.id}, ln)); }
+function vStories(){
+  const L = S.lang, tab = S.learnTab || "stories";
+  let h = `<h2>📖 ${T("Stories & grammar","कहानियाँ और व्याकरण")}</h2>
+    <div class="seg" style="margin-bottom:10px"><button class="${tab==="stories"?"on":""}" onclick="S.learnTab='stories';save();render()">📖 ${T("Stories","कहानियाँ")}</button>
+    <button class="${tab==="grammar"?"on":""}" onclick="S.learnTab='grammar';save();render()">💡 ${T("Grammar tips","व्याकरण")}</button></div>`;
+  if(tab === "grammar"){
+    const ts = tipsFor(L);
+    h += `<p class="muted">${T("Short notes on how","छोटी टिप्पणियाँ —")} ${T(LANGS[L].en,LANGS[L].hi)} ${T("works, especially where it differs from Hindi and English. They also appear at the start of the matching lessons.","कैसे काम करती है, खासकर जहाँ यह हिंदी और अंग्रेज़ी से अलग है। ये संबंधित पाठों की शुरुआत में भी आती हैं।")}</p>` + ts.map(t => tipHtml(t, L)).join("");
+    M().innerHTML = h; return;
+  }
+  const list = storiesFor(L);
+  h += `<p class="muted">${T("Read line by line. Tap any word to see its meaning. Record an elder reading each line, then practise the story as a lesson.","पंक्ति-दर-पंक्ति पढ़ें। किसी भी शब्द को छूकर अर्थ देखें। किसी बुज़ुर्ग से हर पंक्ति रिकॉर्ड करवाएँ, फिर कहानी का पाठ के रूप में अभ्यास करें।")}</p>`;
+  h += list.map(st => { const its = storyItems(st), lr = its.filter(o=>boxOf(L,o.id)>0).length, au = st.lines.filter((_,i)=>HAS.has("story:"+L+":"+st.id+":"+i)).length;
+    return `<button class="card storycard" onclick="openStory('${st.id}')"><div class="row"><div style="font-size:30px">${st.seed?"🤝":"📜"}</div><div class="grow" style="text-align:left">
+      <b>${esc(S.ui==="hi"&&st.titleHi?st.titleHi:st.title)}</b>${st.dial?` <span class="chip">📍 ${esc(st.dial)}</span>`:""}
+      <div class="muted">${st.lines.length} ${T("lines","पंक्तियाँ")} · ${au} ${T("with voice","आवाज़ सहित")} · ${lr} ${T("practised","अभ्यास किया")}</div></div><span style="font-size:22px;color:var(--mute)">›</span></div></button>`; }).join("");
+  h += `<div class="row" style="margin-top:12px"><button class="btn big leaf grow" onclick="editStory(null)">✍️ ${T("Write / paste","लिखें / पेस्ट करें")}</button>
+    <button class="btn big grow" onclick="openImport('__story')">📄 ${T("From PDF / scan","PDF / स्कैन से")}</button></div>`;
+  M().innerHTML = h;
+}
+function openStory(id){ CUR_STORY = id; S.view = "story"; render(); window.scrollTo(0,0); }
+function vStory(){
+  const L = S.lang, st = getStory(CUR_STORY); if(!st){ go("stories"); return; }
+  const tr = S.showTr !== false;
+  let h = `<div class="lhead"><button class="x" onclick="go('stories')">←</button><h2 style="margin:0;font-size:18px" class="grow">${esc(S.ui==="hi"&&st.titleHi?st.titleHi:st.title)}</h2>
+    ${st.seed?"":`<button class="ibtn" onclick="editStory('${st.id}')">✎</button>`}</div>
+    <div class="row" style="margin-bottom:8px"><label class="row grow" style="font-size:14px;font-weight:600"><input type="checkbox" ${tr?"checked":""} onchange="S.showTr=this.checked;save();render()" style="width:20px;height:20px"> ${T("Show translation","अनुवाद दिखाएँ")}</label>
+    ${st.dial?`<span class="chip">📍 ${esc(st.dial)}</span>`:""}</div>`;
+  h += st.lines.map((ln,i) => { const ak = "story:"+L+":"+st.id+":"+i, o = Object.assign({}, ln);
+    return `<div class="sline"><div class="row" style="align-items:flex-start"><div class="grow">
+      ${o.s?`<div class="ol" style="color:var(--leaf);font-size:18px;margin-bottom:2px">${esc(o.s)}</div>`:""}
+      <div class="stext">${String(mainWord(o)||"").split(/(\s+)/).map(w => /^\s+$/.test(w)||!w ? w : `<span class="tw" onclick="tapWord(this.textContent)">${esc(w)}</span>`).join("")}</div>
+      ${subWord(o)?`<div class="muted" style="font-size:13px">${esc(subWord(o))}</div>`:""}
+      ${tr?`<div class="strans">${esc(meaning(o))}</div>`:""}</div>
+      <div style="display:flex;flex-direction:column;gap:6px">${HAS.has(ak)?`<button class="ibtn has" onclick="play('${ak}')">🔊</button>`:""}
+      <button class="ibtn" onclick="recLine('${st.id}',${i})" title="record">🎙</button></div></div></div>`; }).join("");
+  h += `<button class="btn big leaf" style="margin-top:14px" onclick="startLesson('__story:${st.id}')">▶ ${T("Practise this story","इस कहानी का अभ्यास करें")}</button>
+    <button class="btn big light" style="margin-top:8px" onclick="playAll()">🔊 ${T("Play all recorded lines","सभी रिकॉर्ड पंक्तियाँ सुनें")}</button>`;
+  M().innerHTML = h;
+}
+async function playAll(){ const L = S.lang, st = getStory(CUR_STORY); let any = false;
+  for(let i=0;i<st.lines.length;i++){ const b = await aGet("story:"+L+":"+st.id+":"+i); if(!b) continue; any = true;
+    const els = document.querySelectorAll(".sline"); els.forEach((e,j)=>e.classList.toggle("now", j===i));
+    await new Promise(res => { try{ if(curAudio) curAudio.pause(); curAudio = new Audio(URL.createObjectURL(b)); curAudio.onended = res; curAudio.onerror = res; curAudio.play().catch(res); }catch(e){ res(); } }); }
+  document.querySelectorAll(".sline").forEach(e=>e.classList.remove("now"));
+  if(!any) toast(T("No lines recorded yet — tap 🎙 on a line","अभी कोई पंक्ति रिकॉर्ड नहीं — किसी पंक्ति पर 🎙 दबाएँ")); }
+function recLine(sid, i){ openRecorder("story:"+S.lang+":"+sid+":"+i, T("Record this line","यह पंक्ति रिकॉर्ड करें"), () => render()); }
+let GLOSS = null, GLOSS_K = "";
+function glossMap(){ const L = S.lang, k = L + "|" + (S.custom||[]).length + "|" + Object.keys(S.edits||{}).length;
+  if(GLOSS && GLOSS_K === k) return GLOSS; GLOSS = new Map(); GLOSS_K = k;
+  for(const o of allItems(L)){ if(o.letter) continue; for(const f of [o.r, o.d]){ const w = String(f||"").trim(); if(!w || /\s/.test(w.replace(PUNCT,""))) continue; const n = norm(w); if(n && !GLOSS.has(n)) GLOSS.set(n, o); } }
+  return GLOSS; }
+function tapWord(w){
+  const clean = w.replace(PUNCT,""), n = norm(clean), L = S.lang; if(!n) return;
+  let o = glossMap().get(n);
+  if(!o){ // try without a final suffix (-ko, -kin, -ku, -me, -re, -te) as a hint
+    for(const suf of ["kin","ko","ku","me","re","te","kana"]){ if(n.endsWith(norm(suf)) && n.length > suf.length+1){ const b = glossMap().get(n.slice(0, -norm(suf).length)); if(b){ o = b; o = Object.assign({}, b, {_suf:suf}); break; } } } }
+  if(o){ const rk = "ref:"+key(L,o.id);
+    modal(`<div style="text-align:center">${o.s?`<div class="ol" style="font-size:26px;color:var(--leaf)">${esc(o.s)}</div>`:""}<div class="word">${esc(clean)}</div>
+      ${o._suf?`<div class="muted">${T("Looks like","लगता है")} <b>${esc(mainWord(o))}</b> + -${esc(o._suf)}</div>`:""}
+      <div class="mean">${esc(meaning(o))}</div><div class="mean2">${esc(meaning2(o)||"")}</div>${dialChip(o)}
+      <div class="audrow">${HAS.has(rk)?`<button class="aud ref" onclick="play('${rk}')">🔊 ${T("Speaker","वक्ता")}</button>`:""}</div></div>
+      <button class="btn big light" style="margin-top:12px" onclick="closeModal()">${T("Close","बंद करें")}</button>`);
+  } else {
+    modal(`<div style="text-align:center"><div class="word">${esc(clean)}</div><p class="muted">${T("This word isn't in your word list yet.","यह शब्द अभी आपकी शब्द-सूची में नहीं है।")}</p></div>
+      <button class="btn big leaf" onclick="closeModal();editItem(null,'x',{r:${esc(JSON.stringify(S.ui==='hi'&&/[ऀ-ॿ]/.test(clean)?'':clean))},d:${esc(JSON.stringify(/[ऀ-ॿ]/.test(clean)?clean:''))}})">＋ ${T("Add its meaning","इसका अर्थ जोड़ें")}</button>
+      <button class="btn big light" style="margin-top:8px" onclick="closeModal()">${T("Close","बंद करें")}</button>`);
+  }
+}
+function editStory(id){
+  const L = S.lang, st = id ? (S.stories||[]).find(s => s.id === id) : null;
+  const txt = st ? st.lines.map(l => [S.ui==="hi"&&l.d?l.d:(l.r||l.d), l.en||"", l.hi||""].join(" | ")).join("\n") : "";
+  modal(`<h3>${st?T("Edit story","कहानी संपादित करें"):T("New story, song or proverb","नई कहानी, गीत या कहावत")} · ${T(LANGS[L].en,LANGS[L].hi)}</h3>
+    <label class="f">${T("Title","शीर्षक")}</label><input class="inp" id="s_t" value="${esc(st?st.title:"")}" placeholder="${T("e.g. The crow and the water pot","जैसे कौआ और घड़ा")}">
+    <label class="f">${T("Dialect / area","बोली / क्षेत्र")}</label>${dialInput("s_dl", st?st.dial:myDial())}
+    <label class="f">${T("One line per row:  line | English meaning | Hindi meaning","हर पंक्ति अलग:  पंक्ति | अंग्रेज़ी अर्थ | हिंदी अर्थ")}</label>
+    <textarea class="inp" id="s_x" rows="8" placeholder="Daka jom me | Eat rice | भात खाओ">${esc(txt)}</textarea>
+    <p class="muted">${T("Meanings are optional but help learners. Roman or Devanagari both work.","अर्थ वैकल्पिक हैं पर सीखने में मदद करते हैं। रोमन या देवनागरी दोनों चलेंगे।")}</p>
+    <div class="row" style="margin-top:10px"><button class="btn light grow" onclick="closeModal()">${T("Cancel","रद्द")}</button><button class="btn leaf grow" onclick="saveStory('${id||""}')">${T("Save","सहेजें")}</button></div>
+    ${st?`<button class="btn ghost big" style="margin-top:10px" onclick="delStory('${id}')">🗑 ${T("Delete story","कहानी हटाएँ")}</button>`:""}`);
+}
+function parseLine(s){ const [a,b,c] = s.split("|").map(x => (x||"").trim()); const dev = /[ऀ-ॿ]/.test(a), ol = /[᱐-᱿]/.test(a);
+  return {r: dev||ol ? "" : a, d: dev ? a : "", s: ol ? a : "", en:b||"", hi:c||""}; }
+function saveStory(id){
+  const t = document.getElementById("s_t").value.trim(), dl = document.getElementById("s_dl").value.trim();
+  const lines = document.getElementById("s_x").value.split("\n").map(x=>x.trim()).filter(Boolean).map(parseLine).filter(l => l.r||l.d||l.s);
+  if(!t){ toast(T("Add a title","शीर्षक जोड़ें")); return; } if(!lines.length){ toast(T("Add at least one line","कम से कम एक पंक्ति जोड़ें")); return; }
+  S.stories = S.stories || [];
+  if(id){ const st = S.stories.find(s => s.id === id); const old = st.lines; st.title = t; st.dial = dl;
+    st.lines = lines.map((l,i) => { const o = old[i]; if(o && norm(o.r||o.d) === norm(l.r||l.d)) return Object.assign({}, o, {en:l.en||o.en, hi:l.hi||o.hi}); return l; }); }
+  else { const nid = "s"+Date.now(); S.stories.push({id:nid, lang:S.lang, title:t, dial:dl, lines, added:Date.now()}); CUR_STORY = nid; }
+  save(); closeModal(); S.view = "story"; render(); toast(T("Story saved","कहानी सहेजी गई"));
+}
+function delStory(id){ confirmBox(T("Delete this story?","यह कहानी हटाएँ?"), () => { S.stories = (S.stories||[]).filter(s => s.id !== id); save(); go("stories"); }); }
+
+/* ===================== REVIEW ===================== */
+function vReview(){
+  const L = S.lang, due = dueItems(L), all = allItems(L);
+  const learned = all.filter(o => boxOf(L,o.id) > 0).length, mastered = all.filter(o => boxOf(L,o.id) >= 4).length;
+  M().innerHTML = `<h2>🔁 ${T("Review","दोहराएँ")}</h2>
+    <p class="muted">${T("Spaced repetition: words come back just before you forget them — after 1, 2, 4, 8 and 16 days.","अंतराल पर दोहराव: शब्द भूलने से ठीक पहले लौटते हैं — 1, 2, 4, 8 और 16 दिन बाद।")}</p>
+    <div class="stat"><div><b>${due.length}</b><span>${T("DUE NOW","अभी बाकी")}</span></div><div><b>${learned}</b><span>${T("LEARNING","सीख रहे")}</span></div><div><b>${mastered}</b><span>${T("MASTERED","पक्के")}</span></div></div>
+    <button class="btn big" style="margin-top:14px" ${due.length?"":"disabled"} onclick="startReview()">${due.length?T("Start review","दोहराना शुरू करें"):T("All caught up ✓","सब पूरा ✓")}</button>
+    ${due.length?`<div class="card">${due.slice(0,30).map(o=>liHtml(o,false)).join("")}</div>`:""}`;
+}
+
+/* ===================== SPEAKING DIARY ===================== */
+function vSpeak(){
+  const L = S.lang, mine = S.diary.filter(d => d.lang === L).sort((a,b)=>b.t-a.t);
+  let h = `<h2>🎙️ ${T("Speaking diary","बोलने की डायरी")}</h2>
+    <p class="muted">${T("Fluency needs speaking, not just tapping. Pick a prompt, answer it in","धाराप्रवाह के लिए बोलना ज़रूरी है। कोई विषय चुनें और उत्तर दें —")} ${T(LANGS[L].en,LANGS[L].hi)} ${T("and listen back next month to hear your progress. +15 XP each.","में, और अगले महीने सुनकर अपनी प्रगति जानें। हर बार +15 XP।")}</p>`;
+  for(const lv of LEVELS){
+    const ps = PROMPTS.map((p,i)=>Object.assign({i},p)).filter(p => p.l === lv.n); const open = levelOpen(L, lv.n);
+    h += `<h3>${lv.n}. ${T(lv.en,lv.hi)} ${open?"":"🔒"}</h3>`;
+    h += ps.map(p => `<div class="card row" style="margin:6px 0;${open?"":"opacity:.5"}"><div class="grow">${esc(T(p.en,p.hi))}
+      <div class="muted">${mine.filter(d=>d.p===p.i).length} ${T("recordings","रिकॉर्डिंग")}</div></div>
+      ${open?`<button class="ibtn has" onclick="recDiary(${p.i})">🎙</button>`:""}</div>`).join("");
+  }
+  if(mine.length){
+    h += `<h3>${T("My recordings","मेरी रिकॉर्डिंग")}</h3><div class="card">` + mine.map(d => `<div class="li"><div class="grow"><div style="font-weight:600">${esc(T(PROMPTS[d.p].en,PROMPTS[d.p].hi))}</div>
+      <div class="m">${new Date(d.t).toLocaleDateString(S.ui==="hi"?"hi-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"})}</div></div>
+      <button class="ibtn has" onclick="play('diary:${d.id}')">▶</button><button class="ibtn" onclick="delDiary('${d.id}')">🗑</button></div>`).join("") + `</div>`;
+  }
+  M().innerHTML = h;
+}
+function recDiary(p){
+  const id = "d" + Date.now();
+  openRecorder("diary:"+id, T(PROMPTS[p].en, PROMPTS[p].hi), () => { S.diary.push({id, lang:S.lang, p, t:Date.now()}); addXp(15); save(); render(); });
+}
+function delDiary(id){ confirmBox(T("Delete this recording?","यह रिकॉर्डिंग हटाएँ?"), async () => { S.diary = S.diary.filter(d => d.id !== id); await aDel("diary:"+id); save(); render(); }); }
+
+/* ===================== WORDS / TEACHER MODE ===================== */
+function vWords(){
+  const L = S.lang, us = unitsFor(L);
+  if(!S.wordsUnit.startsWith("__") && !us.find(u => u.id === S.wordsUnit)) S.wordsUnit = us[0].id;
+  const q = norm(WQ), all = allItems(L), virt = S.wordsUnit.startsWith("__");
+  let its = pool(L, S.wordsUnit); if(q) its = (virt?its:all).filter(o => [o.r,o.d,o.s,o.en,o.hi].some(x => norm(x).includes(q)));
+  if(WD) its = its.filter(o => WD === "__common" ? !o.dial : o.dial === WD);
+  const dials = [...new Set(all.map(o=>o.dial).filter(Boolean).concat(DIALECTS[L]||[]))];
+  const nMine = mine(L).length;
+  const ver = all.filter(o=>o.verified).length, rec = all.filter(o=>HAS.has("ref:"+key(L,o.id))).length;
+  M().innerHTML = `<h2>📖 ${T("Words & teacher mode","शब्द और शिक्षक मोड")}</h2>
+    <p class="muted">${T("Sit with a native speaker: tap 🎙 to record their voice, ✎ to correct spelling or meaning, and tick verified. This builds a trusted course for your community.","किसी मूल वक्ता के साथ बैठें: 🎙 दबाकर उनकी आवाज़ रिकॉर्ड करें, ✎ से वर्तनी या अर्थ सुधारें और सत्यापित करें। इससे आपके समुदाय के लिए भरोसेमंद पाठ्यक्रम बनता है।")}</p>
+    <div style="margin:4px 0 10px">${syncBadge()}</div>
+    <div class="stat"><div><b>${all.length}</b><span>${T("ITEMS","आइटम")}</span></div><div><b>${rec}</b><span>${T("WITH VOICE","आवाज़ सहित")}</span></div><div><b>${ver}</b><span>${T("VERIFIED","सत्यापित")}</span></div></div>
+    <label class="f">${T("Unit","इकाई")}</label>
+    <input class="inp" placeholder="🔎 ${T("Search words or meanings","शब्द या अर्थ खोजें")}" value="${esc(WQ)}" oninput="WQ=this.value;clearTimeout(window._wq);window._wq=setTimeout(()=>{render();const i=document.querySelector('#main input');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},350)" style="margin-top:12px">
+    <select class="inp" style="margin-top:8px" onchange="S.wordsUnit=this.value;save();render()">
+      <option value="__mine" ${S.wordsUnit==="__mine"?"selected":""}>📥 ${T("All my added words","मेरे सभी जोड़े गए शब्द")} (${nMine})</option>
+      <option value="__all" ${S.wordsUnit==="__all"?"selected":""}>📚 ${T("All words","सभी शब्द")} (${all.length})</option>${us.map(u=>`<option value="${u.id}" ${u.id===S.wordsUnit?"selected":""}>${LEVELS[u.lvl-1][S.ui]} · ${T(u.en,u.hi)}</option>`).join("")}</select>
+    <select class="inp" style="margin-top:8px" onchange="WD=this.value;render()"><option value="">📍 ${T("All dialects","सभी बोलियाँ")}</option><option value="__common" ${WD==="__common"?"selected":""}>${T("Common (no dialect label)","सामान्य (बिना बोली)")}</option>
+      ${dials.map(d=>`<option value="${esc(d)}" ${WD===d?"selected":""}>${esc(d)} (${all.filter(o=>o.dial===d).length})</option>`).join("")}</select>
+    ${S.wordsUnit==="__mine"&&nMine?`<button class="btn big leaf" style="margin-top:10px" onclick="startLesson('__mine')">▶ ${T("Learn & practise these","इन्हें सीखें और अभ्यास करें")}</button>`:""}
+    <div class="card">${its.length?its.map(o=>liHtml(o,true,virt||q)).join(""):`<p class="muted">${q?T("No match.","कोई मिलान नहीं।"):S.wordsUnit==="__mine"?T("You haven't added any words yet. Use ＋ or import from a PDF / scan.","आपने अभी कोई शब्द नहीं जोड़ा। ＋ या PDF / स्कैन से जोड़ें।"):T("No items yet.","अभी कोई आइटम नहीं।")}</p>`}</div>
+    ${S.wordsUnit!=="ol"?`<div class="row"><button class="btn big leaf grow" onclick="editItem(null,'${virt?"x":S.wordsUnit}')">＋ ${T("Add one","एक जोड़ें")}</button>
+      <button class="btn big grow" onclick="openImport('${virt?"auto":S.wordsUnit}')">📄 ${T("From PDF / scan","PDF / स्कैन से")}</button></div>`:""}`;
+}
+function findItem(id, unit){ return items(S.lang, unit).find(o => o.id === id); }
+function editItem(id, unit, pre){
+  const o = id ? findItem(id, unit) : Object.assign({r:"",d:"",s:"",en:"",hi:"",verified:false,custom:true,dial:myDial()}, pre||{});
+  const L = S.lang;
+  modal(`<h3>${id?T("Edit","संपादित करें"):T("Add new","नया जोड़ें")} · ${T(LANGS[L].en,LANGS[L].hi)}</h3>
+    <label class="f">${T(LANGS[L].en,LANGS[L].hi)} — ${T("Roman spelling","रोमन वर्तनी")}</label><input class="inp" id="e_r" value="${esc(o.r)}">
+    <label class="f">${T("Devanagari","देवनागरी")}</label><input class="inp" id="e_d" value="${esc(o.d)}">
+    ${L==="sat"?`<label class="f">Ol Chiki</label><input class="inp ol" id="e_s" value="${esc(o.s)}">`:""}
+    <label class="f">${T("Meaning in English","अंग्रेज़ी में अर्थ")}</label><input class="inp" id="e_en" value="${esc(o.en)}">
+    <label class="f">${T("Meaning in Hindi","हिंदी में अर्थ")}</label><input class="inp" id="e_hi" value="${esc(o.hi)}">
+    <label class="f">📍 ${T("Dialect / area (leave empty if common)","बोली / क्षेत्र (सामान्य हो तो खाली छोड़ें)")}</label>${dialInput("e_dl", o.dial)}
+    ${o.src?`<div class="muted" style="margin-top:8px">📄 ${T("Source","स्रोत")}: ${esc(o.src)}</div>`:""}
+    <label class="row" style="margin-top:14px;font-weight:700"><input type="checkbox" id="e_v" ${o.verified?"checked":""} style="width:22px;height:22px"> ✔ ${T("Verified by a native speaker","मूल वक्ता द्वारा सत्यापित")}</label>
+    <div class="row" style="margin-top:16px"><button class="btn light grow" onclick="closeModal()">${T("Cancel","रद्द")}</button>
+    <button class="btn leaf grow" onclick="saveItem('${id||""}','${unit}')">${T("Save","सहेजें")}</button></div>
+    ${id?`<button class="btn ghost big" style="margin-top:10px" onclick="removeItem('${id}','${unit}')">🗑 ${T("Remove from course","पाठ्यक्रम से हटाएँ")}</button>`:""}`);
+}
+function saveItem(id, unit){
+  const g = x => { const e = document.getElementById(x); return e ? e.value.trim() : ""; };
+  const v = {r:g("e_r"), d:g("e_d"), s:g("e_s"), en:g("e_en"), hi:g("e_hi"), dial:g("e_dl"), verified:document.getElementById("e_v").checked};
+  if(!v.r && !v.d){ toast(T("Enter the word first","पहले शब्द लिखें")); return; }
+  if(!v.en && !v.hi){ toast(T("Add a meaning","अर्थ जोड़ें")); return; }
+  const L = S.lang;
+  if(!id){ S.custom.push(Object.assign({id:"u"+Date.now(), lang:L, unit, added:Date.now()}, v)); }
+  else { const c = S.custom.find(x => x.id === id && x.lang === L); if(c) Object.assign(c, v); else S.edits[key(L,id)] = Object.assign({}, S.edits[key(L,id)]||{}, v); }
+  save(); closeModal(); render(); toast(T("Saved","सहेजा गया"));
+}
+function removeItem(id, unit){
+  confirmBox(T("Remove this item?","यह आइटम हटाएँ?"), () => {
+    const L = S.lang, i = S.custom.findIndex(x => x.id === id && x.lang === L);
+    if(i >= 0) S.custom.splice(i,1); else S.edits[key(L,id)] = Object.assign({}, S.edits[key(L,id)]||{}, {hidden:true});
+    delete S.srs[key(L,id)]; save(); closeModal(); render(); });
+}
+
+/* ===================== RECORDER ===================== */
+let REC = null, RK = null, RCB = null;
+function recRef(id, inLesson){ RK = "ref:"+key(S.lang,id); openRecorder(RK, T("Record the native speaker","मूल वक्ता को रिकॉर्ड करें"), () => render()); }
+function recMine(id){ openRecorder("me:"+key(S.lang,id), T("Record your pronunciation","अपना उच्चारण रिकॉर्ड करें"), () => render()); }
+function openRecorder(k, title, cb){
+  RK = k; RCB = cb;
+  const canMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  modal(`<h3>🎙 ${esc(title)}</h3>
+    ${canMic?`<button class="recbig" id="recBtn" onclick="recToggle()">🎙</button><div id="recStat" class="muted" style="text-align:center">${T("Tap to start · tap again to stop","शुरू करने के लिए दबाएँ · रोकने के लिए फिर दबाएँ")}</div>`:""}
+    <label class="filebtn">📱 ${T("Use phone's voice recorder / pick audio file","फ़ोन का वॉइस रिकॉर्डर / ऑडियो फ़ाइल चुनें")}
+      <input type="file" accept="audio/*" capture onchange="recFile(this)"></label>
+    <p class="muted" style="text-align:center">${T("If the mic button is blocked in this viewer, use the phone recorder option.","अगर इस व्यूअर में माइक बटन बंद है, तो फ़ोन रिकॉर्डर विकल्प चुनें।")}</p>
+    <button class="btn light big" onclick="cancelRec()">${T("Cancel","रद्द")}</button>`);
+}
+async function recToggle(){
+  const btn = document.getElementById("recBtn"), st = document.getElementById("recStat");
+  if(REC){ REC.mr.stop(); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    const mr = new MediaRecorder(stream), chunks = [];
+    mr.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = async () => { stream.getTracks().forEach(t=>t.stop()); clearInterval(REC.tm); REC = null;
+      await finishRec(new Blob(chunks, {type: mr.mimeType || "audio/webm"})); };
+    mr.start(); const t0 = Date.now();
+    REC = {mr, tm: setInterval(() => { if(st) st.textContent = "● " + Math.floor((Date.now()-t0)/1000) + "s — " + T("tap to stop","रोकने के लिए दबाएँ"); }, 300)};
+    btn.classList.add("live"); btn.textContent = "■";
+  }catch(e){
+    if(st) st.innerHTML = `<span style="color:var(--bad)">${T("Microphone is blocked here. Use the phone recorder button below.","यहाँ माइक्रोफ़ोन बंद है। नीचे फ़ोन रिकॉर्डर बटन इस्तेमाल करें।")}</span>`;
+    if(btn) btn.style.display = "none";
+  }
+}
+function recFile(inp){ const f = inp.files && inp.files[0]; if(f) finishRec(f); }
+async function finishRec(blob){
+  if(!blob || !blob.size){ toast(T("Empty recording","रिकॉर्डिंग खाली है")); return; }
+  await aPut(RK, blob); closeModal(); toast(T("Recording saved ✓","रिकॉर्डिंग सहेजी गई ✓"));
+  if(RK.startsWith("ref:") || RK.startsWith("me:")) addXp(3);
+  const cb = RCB; RCB = null; cb && cb();
+}
+function cancelRec(){ if(REC){ REC.mr.onstop = null; try{ REC.mr.stop(); REC.mr.stream.getTracks().forEach(t=>t.stop()); }catch(e){} clearInterval(REC.tm); REC = null; } closeModal(); }
+
+/* ===================== MODALS ===================== */
+function modal(html){ document.getElementById("modal").innerHTML = `<div class="scrim" onclick="if(event.target===this)closeModal()"><div class="sheet">${html}</div></div>`; }
+function closeModal(){ document.getElementById("modal").innerHTML = ""; }
+let CONF = null;
+function confirmBox(msg, fn){ CONF = fn; modal(`<h3>${esc(msg)}</h3><div class="row"><button class="btn light grow" onclick="closeModal()">${T("No","नहीं")}</button><button class="btn grow" onclick="closeModal();CONF&&CONF()">${T("Yes","हाँ")}</button></div>`); }
+
+/* ===================== SETTINGS / BACKUP ===================== */
+function vSettings(){
+  const L = S.lang;
+  M().innerHTML = `<h2>⚙️ ${T("Settings","सेटिंग्स")}</h2>
+    <div class="card"><b>${T("App language (meanings & menus)","ऐप की भाषा (अर्थ और मेनू)")}</b>
+      <div class="seg" style="margin-top:8px"><button class="${S.ui==="en"?"on":""}" onclick="S.ui='en';save();render()">English</button><button class="${S.ui==="hi"?"on":""}" onclick="S.ui='hi';save();render()">हिंदी</button></div>
+      <p class="muted">${T("Hindi mode shows tribal words in Devanagari first.","हिंदी मोड में आदिवासी शब्द पहले देवनागरी में दिखते हैं।")}</p></div>
+    <div class="card"><b>📍 ${T("My dialect for","मेरी बोली —")} ${T(LANGS[L].en,LANGS[L].hi)}</b>
+      <p class="muted" style="margin:4px 0 8px">${T("New words you add or import are labelled with it. Words from other areas show their dialect and 'other forms'.","आपके जोड़े या आयात किए शब्दों पर यह लेबल लगेगा। दूसरे क्षेत्रों के शब्दों पर उनकी बोली और 'दूसरे रूप' दिखेंगे।")}</p>
+      <input class="inp" list="md_l" value="${esc(myDial())}" placeholder="${T("Common / not sure","सामान्य / पता नहीं")}" onchange="S.myDial=Object.assign({},S.myDial,{[S.lang]:this.value.trim()});save();toast(T('Saved','सहेजा गया'))">
+      <datalist id="md_l">${(DIALECTS[L]||[]).map(d=>`<option value="${esc(d)}">`).join("")}</datalist></div>
+    <div class="card row"><div class="grow"><b>🔔 ${T("Sound effects","ध्वनि प्रभाव")}</b><div class="muted">${T("Chimes for right and wrong answers","सही और गलत उत्तर पर ध्वनि")}</div></div>
+      <input type="checkbox" ${S.sound!==false?"checked":""} style="width:24px;height:24px" onchange="S.sound=this.checked;save()"></div>
+    <div class="card"><b>${T("Daily goal","दैनिक लक्ष्य")}</b>
+      <div class="seg" style="margin-top:8px">${[20,30,50,100].map(g=>`<button class="${S.goal===g?"on":""}" onclick="S.goal=${g};save();render()">${g} XP</button>`).join("")}</div></div>
+    <div class="card row"><div class="grow"><b>${T("Open all levels","सभी स्तर खोलें")}</b><div class="muted">${T("For teachers or speakers who want to jump ahead","शिक्षकों या जानकारों के लिए जो आगे जाना चाहते हैं")}</div></div>
+      <input type="checkbox" ${S.openAll?"checked":""} style="width:24px;height:24px" onchange="S.openAll=this.checked;save();render()"></div>
+    <div class="card"><b>☁️ ${T("Where your data is saved","आपका डेटा कहाँ सहेजा है")}</b><div style="margin-top:6px">${syncBadge()}</div>
+      <p class="muted">${T("Words, corrections, imports and progress are saved to your own private space when the app is opened in Claude, so they come back after closing the app and on other devices. Voice recordings stay on the device where they were made — export a backup to move them.","Claude में खोलने पर शब्द, सुधार, आयात और प्रगति आपके निजी स्थान में सहेजे जाते हैं, इसलिए ऐप बंद करने के बाद और दूसरे डिवाइस पर भी वापस आते हैं। आवाज़ रिकॉर्डिंग उसी डिवाइस पर रहती हैं — उन्हें ले जाने के लिए बैकअप निर्यात करें।")}</p></div>
+    <div class="card"><b>💾 ${T("Backup & share","बैकअप और साझा करें")}</b>
+      <p class="muted">${T("Export a backup file (includes all voice recordings, corrections and added words) — share it with other learners in your community so they get the same verified course.","बैकअप फ़ाइल निर्यात करें (सभी आवाज़ें, सुधार और जोड़े गए शब्द शामिल) — इसे अपने समुदाय के अन्य सीखने वालों से साझा करें।")}</p>
+      <div class="row wrapr"><button class="btn leaf grow" onclick="doExport(false)">⬇ ${T("Export everything","सब निर्यात करें")}</button>
+      <button class="btn light grow" onclick="doExport(true)">⬇ ${T("Course pack only","सिर्फ़ पाठ्यक्रम")}</button></div>
+      <label class="filebtn">⬆ ${T("Import a backup or course pack","बैकअप या पाठ्यक्रम आयात करें")}<input type="file" accept=".json,application/json" onchange="doImport(this)"></label></div>
+    <div class="card"><b>${T("Reset","रीसेट")}</b><p class="muted">${T("Clears XP, streak and review progress for","XP, लगातार दिन और प्रगति मिटाएँ —")} ${T(LANGS[L].en,LANGS[L].hi)}. ${T("Your words and recordings stay.","आपके शब्द और रिकॉर्डिंग बनी रहेंगी।")}</p>
+      <button class="btn ghost" onclick="resetLang()">${T("Reset progress","प्रगति रीसेट करें")}</button></div>
+    <div class="card"><b>🌿 ${T("About","परिचय")}</b><p class="muted">${T("Johar Bhasha teaches Ho, Mundari and Santali (Munda languages) and Oraon/Kurukh (a Dravidian language) of Jharkhand through 5 levels: Basic → Elementary → Intermediate → Advanced → Fluent. Starter content is a draft; real accuracy comes from the voices of native speakers you record.","जोहार भाषा झारखंड की हो, मुंडारी, संथाली (मुंडा भाषाएँ) और उराँव/कुड़ुख (द्रविड़ भाषा) 5 स्तरों में सिखाती है: बुनियादी → प्रारंभिक → मध्यम → उन्नत → धाराप्रवाह। शुरुआती सामग्री प्रारूप है; असली शुद्धता आपके द्वारा रिकॉर्ड किए गए मूल वक्ताओं की आवाज़ से आती है।")}</p></div>`;
+}
+function resetLang(){ confirmBox(T("Reset progress for this language?","इस भाषा की प्रगति रीसेट करें?"), () => {
+  for(const k of Object.keys(S.srs)) if(k.startsWith(S.lang+":")) delete S.srs[k]; save(); render(); toast(T("Progress reset","प्रगति रीसेट")); }); }
+function b64(blob){ return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = () => r(null); f.readAsDataURL(blob); }); }
+async function doExport(packOnly){
+  toast(T("Preparing file…","फ़ाइल तैयार हो रही है…"));
+  const keys = (await aKeys()).filter(k => !packOnly || k.startsWith("ref:"));
+  const audio = {}; for(const k of keys){ const b = await aGet(k); if(b){ const d = await b64(b); if(d) audio[k] = d; } }
+  const state = packOnly ? {edits:S.edits, custom:S.custom} : S;
+  const json = JSON.stringify({app:"johar-bhasha", v:1, pack:packOnly, date:new Date().toISOString(), state, audio});
+  const name = (packOnly ? "johar-bhasha-course-pack-" : "johar-bhasha-backup-") + todayStr() + ".json";
+  try{ const dl = window.claude && await Promise.race([window.claude.use("downloads"), new Promise(r=>setTimeout(()=>r(null),3000))]);
+    if(dl){ await dl.save({filename:name, data:json, mimeType:"application/json"}); toast(T("Saved ✓","सहेजा गया ✓")); return; } }catch(e){ if(e && /declin|cancel|reject/i.test(String(e.message||e))){ toast(T("Download cancelled","डाउनलोड रद्द")); return; } }
+  try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json],{type:"application/json"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast(T("Download started","डाउनलोड शुरू")); }
+  catch(e){ toast(T("Download not available here","यहाँ डाउनलोड उपलब्ध नहीं")); }
+}
+function dataUrlToBlob(u){ const [h, b] = u.split(","); const mime = (h.match(/data:([^;]+)/)||[])[1] || "audio/webm";
+  const bin = atob(b); const arr = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i); return new Blob([arr], {type:mime}); }
+function doImport(inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try{
+      const j = JSON.parse(r.result); if(j.app !== "johar-bhasha") throw 0;
+      if(j.pack){ S.edits = Object.assign({}, S.edits, j.state.edits||{});
+        const ids = new Set(S.custom.map(c=>c.lang+":"+c.id)); for(const c of (j.state.custom||[])) if(!ids.has(c.lang+":"+c.id)) S.custom.push(c); }
+      else { S = Object.assign({}, DEF, j.state); }
+      for(const [k,u] of Object.entries(j.audio||{})) await aPut(k, dataUrlToBlob(u));
+      save(); render(); toast(T("Imported ✓","आयात हो गया ✓"));
+    }catch(e){ toast(T("That file isn't a Johar Bhasha backup","यह जोहार भाषा बैकअप फ़ाइल नहीं है")); }
+  };
+  r.readAsText(f);
+}
+
+/* ===================== IMPORT FROM PDF / SCANS ===================== */
+const PDFJS_VER = "6.2.108";
+const PDFJS_BASE = "https://cdn.jsdelivr.net/npm/pdfjs-dist@" + PDFJS_VER + "/legacy/build/";
+let SAMPLE = null, SLIM = null;
+let IMP = {pages:[], entries:[], pdf:null, pdfName:"", pdfN:0, from:1, to:1, busy:false, ctl:null, status:"", unit:"auto", text:""};
+const UNIT_HINT = 'g = greetings & courtesy; n = numbers; f = family & people; h = home, food, everyday objects; a = nature, animals, places; v = verbs / action words; s = simple sentences; c = conversation lines; b = body parts; co = colours; t = days & time; m = market, buying & selling; w = work & farming; fe = festivals & culture; x = other useful phrases; st = lines from stories, songs, proverbs';
+async function pdfLib(){
+  if(window.pdfjsLib) return window.pdfjsLib;
+  const lib = await import(PDFJS_BASE + "pdf.min.mjs");
+  try{ globalThis.pdfjsWorker = await import(PDFJS_BASE + "pdf.worker.min.mjs"); }catch(e){}
+  lib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "pdf.worker.min.mjs";
+  window.pdfjsLib = lib; return lib;
+}
+function openImport(unit){ IMP.unit = unit && unit !== "ol" ? unit : "auto"; IMP.storyTitle = IMP.storyTitle || ""; go("import"); }
+function vImport(){
+  const L = S.lang, ln = T(LANGS[L].en, LANGS[L].hi), canAI = !!SAMPLE, sel = IMP.entries.filter(e=>e.sel).length;
+  const us = unitsFor(L).filter(u => u.id !== "ol");
+  let h = `<div class="lhead"><button class="x" onclick="go('words')">←</button><h2 style="margin:0" class="grow">📄 ${T("Import from PDF or scans","PDF या स्कैन से जोड़ें")}</h2></div>
+    <p class="muted">${T("Upload a "+LANGS[L].en+" primer, word list, textbook page or song booklet. Claude reads the pages and lists the words, phrases and sentences with meanings. You check each one before it goes into the course.",
+      LANGS[L].hi+" की प्रवेशिका, शब्द-सूची, पाठ्यपुस्तक का पन्ना या गीत-पुस्तिका अपलोड करें। Claude पन्ने पढ़कर शब्द, वाक्यांश और वाक्य अर्थ सहित सूचीबद्ध करेगा। पाठ्यक्रम में जोड़ने से पहले आप हर एक जाँचेंगे।")}</p>
+    ${canAI?"":`<div class="note">${T("Automatic reading works when this app is opened inside Claude. Here you can still view your pages and type entries in by hand.","स्वचालित पढ़ना तब काम करता है जब यह ऐप Claude के अंदर खुला हो। यहाँ आप पन्ने देखकर हाथ से प्रविष्टियाँ लिख सकते हैं।")}</div>`}
+    <div class="card"><b>1 · ${T("Add pages","पन्ने जोड़ें")}</b> <span class="muted">· ${T("Language","भाषा")}: ${ln}</span>
+      <label class="filebtn">📄 ${T("Upload PDF","PDF अपलोड करें")}<input type="file" accept="application/pdf,.pdf" onchange="impPdf(this)"></label>
+      <label class="filebtn">🖼️ ${T("Upload page scans / photos","पन्नों के स्कैन / फ़ोटो अपलोड करें")}<input type="file" accept="image/*" multiple onchange="impImgs(this)"></label>
+      <label class="filebtn">📷 ${T("Photograph a page","पन्ने की फ़ोटो लें")}<input type="file" accept="image/*" capture="environment" onchange="impImgs(this)"></label>
+      ${IMP.pdf?`<div style="margin-top:12px"><b>${esc(IMP.pdfName)}</b> · ${IMP.pdfN} ${T("pages","पन्ने")}
+        <div class="row" style="margin-top:8px"><span class="muted">${T("Pages","पन्ने")}</span>
+        <input class="inp" style="width:72px" type="number" min="1" max="${IMP.pdfN}" value="${IMP.from}" onchange="IMP.from=+this.value">
+        <span>–</span><input class="inp" style="width:72px" type="number" min="1" max="${IMP.pdfN}" value="${IMP.to}" onchange="IMP.to=+this.value">
+        <button class="btn sm leaf" onclick="impPdfPages()">${T("Load","लोड")}</button></div>
+        <div class="muted">${T("Up to 20 pages at a time.","एक बार में अधिकतम 20 पन्ने।")}</div></div>`:""}
+      <label class="f">${T("Or paste text (from a document, WhatsApp, website)","या टेक्स्ट पेस्ट करें (दस्तावेज़, व्हाट्सऐप, वेबसाइट से)")}</label>
+      <textarea class="inp" id="impText" rows="3" oninput="IMP.text=this.value" placeholder="${T("e.g. dak' = water, daka = rice …","जैसे दाक् = पानी, दाका = भात …")}">${esc(IMP.text)}</textarea></div>`;
+  if(IMP.pages.length){
+    h += `<div class="card"><div class="row"><b class="grow">2 · ${T("Pages to read","पढ़ने के पन्ने")} (${IMP.pages.filter(p=>p.sel).length}/${IMP.pages.length})</b>
+      <button class="btn sm light" onclick="IMP.pages=[];render()">${T("Clear","हटाएँ")}</button></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">${IMP.pages.map((p,i)=>`
+        <div style="position:relative;border:2px solid ${p.sel?"var(--leaf)":"var(--line)"};border-radius:10px;overflow:hidden;background:#fff" >
+          <img src="${p.url}" style="width:100%;height:120px;object-fit:cover;display:block" onclick="impView(${i})">
+          <label style="position:absolute;top:4px;left:4px;background:rgba(255,255,255,.9);border-radius:6px;padding:1px 4px"><input type="checkbox" ${p.sel?"checked":""} onchange="IMP.pages[${i}].sel=this.checked;render()"></label>
+          <div style="font-size:11px;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.label)}${p.done?" ✓":""}</div></div>`).join("")}</div></div>`;
+  }
+  const ready = IMP.pages.some(p=>p.sel) || IMP.text.trim();
+  h += `<div class="card"><b>3 · ${T("Read and list entries","पढ़ें और सूची बनाएँ")}</b>
+    <label class="f">${T("Put entries in","प्रविष्टियाँ कहाँ रखें")}</label>
+    <select class="inp" onchange="IMP.unit=this.value;render()"><option value="__story" ${IMP.unit==="__story"?"selected":""}>📖 ${T("As a story / song (keep line order)","कहानी / गीत के रूप में (पंक्ति क्रम बनाए रखें)")}</option>${canAI?`<option value="auto" ${IMP.unit==="auto"?"selected":""}>✨ ${T("Let Claude suggest a unit for each","Claude हर एक के लिए इकाई सुझाए")}</option>`:""}
+      ${us.map(u=>`<option value="${u.id}" ${IMP.unit===u.id?"selected":""}>${LEVELS[u.lvl-1][S.ui]} · ${T(u.en,u.hi)}</option>`).join("")}</select>
+    ${IMP.unit==="__story"?`<label class="f">${T("Story title","कहानी का शीर्षक")}</label><input class="inp" value="${esc(IMP.storyTitle||"")}" oninput="IMP.storyTitle=this.value" placeholder="${T("e.g. Karam festival song","जैसे करम पर्व का गीत")}">`:""}
+    ${IMP.busy?`<div class="row" style="margin-top:12px"><div class="grow muted">⏳ ${esc(IMP.status)}</div><button class="btn sm light" onclick="IMP.ctl&&IMP.ctl.abort()">${T("Stop","रोकें")}</button></div>`
+      :`<div class="row" style="margin-top:12px">${canAI?`<button class="btn grow" ${ready?"":"disabled"} onclick="impRead()">✨ ${T("Read with Claude","Claude से पढ़वाएँ")}</button>`:""}
+        <button class="btn light ${canAI?"":"grow"}" onclick="impAddRow()">＋ ${T("Type manually","हाथ से लिखें")}</button></div>
+        ${IMP.status?`<div class="muted" style="margin-top:8px">${esc(IMP.status)}</div>`:""}`}</div>`;
+  if(IMP.entries.length){
+    const opts = u => us.map(x=>`<option value="${x.id}" ${x.id===u?"selected":""}>${T(x.en,x.hi)}</option>`).join("");
+    h += `<div class="row" style="margin:16px 0 6px"><h3 class="grow" style="margin:0">4 · ${T("Check and add","जाँचें और जोड़ें")} (${sel}/${IMP.entries.length})</h3>
+      <button class="btn sm light" onclick="impSelAll()">${T("All / none","सब / कोई नहीं")}</button></div>
+      <p class="muted">${T("Fix any reading mistakes. Items marked 'meaning by Claude' were not given on the page, so check them with a speaker.","पढ़ने की गलतियाँ ठीक करें। 'Claude द्वारा अर्थ' वाले अर्थ पन्ने पर नहीं थे — किसी वक्ता से जाँच लें।")}</p>`;
+    h += IMP.entries.map((e,i)=>`<div class="card" style="padding:10px;${e.sel?"":"opacity:.55"}">
+      <div class="row"><input type="checkbox" ${e.sel?"checked":""} style="width:20px;height:20px" onchange="impSet(${i},'sel',this.checked,true)">
+        <span class="unv" style="${e.ms==="page"?"background:#e5f4e8;color:var(--ok)":""}">${e.ms==="page"?T("MEANING FROM PAGE","पन्ने से अर्थ"):e.ms==="claude"?T("MEANING BY CLAUDE","CLAUDE द्वारा अर्थ"):T("MANUAL","हाथ से")}</span>
+        ${e.dup?`<span class="unv" style="background:#fbe7e4;color:var(--bad)">${T("ALREADY IN COURSE","पहले से है")}</span>`:""}
+        <span class="grow"></span><span class="muted" style="font-size:11px">${esc(e.type||"")}${e.page?" · p."+e.page:""}</span>
+        <button class="x" style="font-size:18px" onclick="IMP.entries.splice(${i},1);render()">✕</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+        <input class="inp" placeholder="Roman" value="${esc(e.r)}" onchange="impSet(${i},'r',this.value)">
+        <input class="inp" placeholder="देवनागरी" value="${esc(e.d)}" onchange="impSet(${i},'d',this.value)">
+        ${L==="sat"?`<input class="inp ol" style="grid-column:1/3" placeholder="Ol Chiki" value="${esc(e.s)}" onchange="impSet(${i},'s',this.value)">`:""}
+        <input class="inp" placeholder="English" value="${esc(e.en)}" onchange="impSet(${i},'en',this.value)">
+        <input class="inp" placeholder="हिंदी अर्थ" value="${esc(e.hi)}" onchange="impSet(${i},'hi',this.value)">
+        ${IMP.unit==="__story"?"":`<select class="inp" onchange="impSet(${i},'unit',this.value)">${opts(e.unit)}</select>
+        <input class="inp" list="imp_dl" placeholder="📍 ${T("Dialect","बोली")}" value="${esc(e.dial||"")}" onchange="impSet(${i},'dial',this.value.trim())">`}</div></div>`).join("") + `<datalist id="imp_dl">${(DIALECTS[L]||[]).map(d=>`<option value="${esc(d)}">`).join("")}</datalist>`;
+    h += `<button class="btn big leaf" style="position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));margin-top:6px" ${sel?"":"disabled"} onclick="impCommit()">＋ ${IMP.unit==="__story"?T("Save story with","कहानी सहेजें —")+" "+sel+" "+T("lines","पंक्तियाँ"):T("Add","जोड़ें")+" "+sel+" "+T("to course","पाठ्यक्रम में")}</button>`;
+  }
+  M().innerHTML = h;
+}
+function impSet(i, f, v, rr){ IMP.entries[i][f] = v; if(f==="r"||f==="d") impDup(IMP.entries[i]); if(rr) render(); }
+function impSelAll(){ const all = IMP.entries.every(e=>e.sel); IMP.entries.forEach(e=>e.sel=!all); render(); }
+function norm(x){ return String(x||"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,""); }
+function impDup(e){ const ex = allItems(S.lang); const r = norm(e.r), d = norm(e.d);
+  e.dup = ex.some(o => (r && norm(o.r)===r) || (d && norm(o.d)===d)); return e; }
+function impView(i){ const p = IMP.pages[i]; modal(`<h3>${esc(p.label)}</h3><img src="${p.url}" style="width:100%;border-radius:10px"><button class="btn big light" style="margin-top:10px" onclick="closeModal()">${T("Close","बंद करें")}</button>`); }
+function impAddRow(){ IMP.entries.unshift({lang:S.lang, id:"m"+Date.now(), sel:true, r:"", d:"", s:"", en:"", hi:"", unit: IMP.unit==="auto"?"x":IMP.unit, ms:"manual", type:"", page:0}); render(); window.scrollTo(0, document.body.scrollHeight); }
+function impImgs(inp){
+  const fs = [...(inp.files||[])]; if(!fs.length) return;
+  for(const f of fs){ if(!/^image\//.test(f.type)) continue; IMP.pages.push({blob:f, url:URL.createObjectURL(f), label:f.name||T("Photo","फ़ोटो"), sel:true, text:"", src:f.name||"photo"}); }
+  inp.value = ""; render();
+}
+async function impPdf(inp){
+  const f = inp.files && inp.files[0]; inp.value = ""; if(!f) return;
+  IMP.status = T("Opening PDF…","PDF खुल रही है…"); IMP.busy = true; render();
+  try{
+    const lib = await pdfLib();
+    IMP.pdf = await lib.getDocument({data: new Uint8Array(await f.arrayBuffer()), isEvalSupported:false}).promise;
+    IMP.pdfName = f.name; IMP.pdfN = IMP.pdf.numPages; IMP.from = 1; IMP.to = Math.min(IMP.pdfN, 5);
+    IMP.busy = false; IMP.status = ""; await impPdfPages();
+  }catch(e){ IMP.busy = false; IMP.pdf = null; IMP.status = T("Couldn't open this PDF. Try uploading page photos or screenshots instead.","यह PDF नहीं खुली। इसके बजाय पन्नों की फ़ोटो या स्क्रीनशॉट अपलोड करें।"); render(); }
+}
+async function impPdfPages(){
+  if(!IMP.pdf) return;
+  let a = Math.max(1, Math.min(IMP.from||1, IMP.pdfN)), b = Math.max(a, Math.min(IMP.to||a, IMP.pdfN, a+19));
+  IMP.busy = true;
+  for(let n=a; n<=b; n++){
+    if(IMP.pages.some(p => p.src===IMP.pdfName && p.pg===n)) continue;
+    IMP.status = T("Preparing page ","पन्ना तैयार: ")+n+" / "+b; render();
+    try{
+      const pg = await IMP.pdf.getPage(n), v1 = pg.getViewport({scale:1}), sc = Math.min(3, 1600/v1.width), vp = pg.getViewport({scale:sc});
+      const cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+      const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0,0,cv.width,cv.height);
+      await pg.render({canvasContext:cx, viewport:vp, canvas:cv}).promise;
+      const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .85));
+      let text = ""; try{ const tc = await pg.getTextContent(); text = tc.items.map(i=>i.str).join(" ").replace(/\s+/g," ").trim(); }catch(e){}
+      IMP.pages.push({blob, url:URL.createObjectURL(blob), label:IMP.pdfName+" · p."+n, sel:true, text, src:IMP.pdfName, pg:n});
+    }catch(e){}
+  }
+  IMP.busy = false; IMP.status = ""; render();
+}
+function impPrompt(pages, pasted){
+  const L = S.lang, ln = LANGS[L].en + (L==="kur"?" (Kurukh / Oraon)":"");
+  let p = `You are helping build a ${ln} language course for English and Hindi speakers in Jharkhand, India.\n`;
+  if(pages.length) p += `The ${pages.length} attached image(s) are pages from a learning resource (${pages.map(x=>x.label).join("; ")}).\n`;
+  if(IMP.unit === "__story") p += `This is a story, song, prayer or proverb text. Return EVERY ${ln} line or sentence in reading order as type "sentence" with unit "st". Do not skip, merge or reorder lines; keep repeated refrain lines. Up to 80 items.\n`;
+  p += `Extract every ${ln} word, phrase and sentence useful for a learner, together with its meaning.
+Rules:
+- Copy the ${ln} text exactly as printed. Do not correct or standardise spellings. Skip anything you cannot read clearly rather than guessing.
+- "roman": the ${ln} text in Roman letters; "devanagari": the same text in Devanagari. Keep whichever script the page uses exactly as printed and transliterate the other.${L==="sat"?' If the page uses Ol Chiki script, copy it exactly into "olchiki"; otherwise leave "olchiki" empty.':''}
+- "en": English meaning. "hi": Hindi meaning in Devanagari.
+- "meaning_source": "page" if the page itself gives the meaning or translation, otherwise "claude" (your own best translation).
+- "type": "word", "phrase" or "sentence".
+- "unit": the best fit from: ${UNIT_HINT}.
+- "page": the image number (1-based) the item came from, or 0 for pasted text.
+- Ignore explanations written only in Hindi or English, except as meanings. Do not include duplicates.
+Reply with only a JSON array (at most 60 items), for example:
+[{"type":"word","roman":"...","devanagari":"...","olchiki":"","en":"water","hi":"पानी","meaning_source":"page","unit":"h","page":1}]
+If there is nothing in ${ln}, reply [].`;
+  pages.forEach((x,i) => { if(x.text && x.text.length > 20) p += `\n\nText layer of image ${i+1} (may be garbled for special fonts — trust the image):\n` + x.text.slice(0,5000); });
+  if(pasted) p += `\n\nPasted text:\n` + pasted.slice(0, 20000);
+  return p;
+}
+const ERRMSG = {
+  not_granted:["Claude access was not allowed for this app.","इस ऐप के लिए Claude की अनुमति नहीं दी गई।"],
+  sampling_disabled:["Claude isn't available for this account.","इस खाते के लिए Claude उपलब्ध नहीं है।"],
+  rate_limited:["Too many requests or usage limit reached — try again later.","बहुत अनुरोध या उपयोग सीमा पूरी — बाद में प्रयास करें।"],
+  image_rejected:["A page image couldn't be read — try a clearer photo.","एक पन्ने की छवि नहीं पढ़ी जा सकी — साफ़ फ़ोटो लें।"],
+  images_unavailable:["Images can't be sent from this view — paste the text instead.","इस दृश्य से छवियाँ नहीं भेजी जा सकतीं — टेक्स्ट पेस्ट करें।"],
+  invalid_json:["Claude's answer couldn't be read — tap Read again.","Claude का उत्तर पढ़ा नहीं जा सका — फिर से दबाएँ।"],
+  refused:["Claude couldn't process this content.","Claude यह सामग्री संसाधित नहीं कर सका।"],
+  prompt_too_large:["Too much at once — choose fewer pages.","एक बार में बहुत ज़्यादा — कम पन्ने चुनें।"],
+  session_expired:["Please sign in to Claude again.","कृपया Claude में फिर से साइन इन करें।"]
+};
+async function impRead(){
+  if(!SAMPLE || IMP.busy) return;
+  const pages = IMP.pages.filter(p => p.sel && !p.done), pasted = IMP.text.trim();
+  if(!pages.length && !pasted){ toast(T("Nothing new to read","पढ़ने के लिए कुछ नया नहीं")); return; }
+  const per = Math.max(1, Math.min(3, (SLIM && SLIM.images && SLIM.images.maxCount) || 1));
+  const canImg = !!(SLIM && SLIM.images);
+  const batches = []; if(canImg) for(let i=0;i<pages.length;i+=per) batches.push(pages.slice(i,i+per));
+  else if(pages.length){ const tx = pages.filter(p=>p.text && p.text.length>20); if(tx.length) batches.push(tx); else { IMP.status = T(ERRMSG.images_unavailable[0],ERRMSG.images_unavailable[1]); render(); return; } }
+  if(pasted) batches.push("TEXT");
+  IMP.busy = true; IMP.ctl = new AbortController(); let added = 0, fail = "";
+  for(let bi=0; bi<batches.length; bi++){
+    const b = batches[bi], isText = b === "TEXT", pg = isText ? [] : b;
+    IMP.status = T("Claude is reading","Claude पढ़ रहा है") + (batches.length>1?` (${bi+1}/${batches.length})`:"") + "… " + T("this can take up to a minute.","इसमें एक मिनट तक लग सकता है।"); render();
+    try{
+      const opts = {signal: IMP.ctl.signal}; if(!isText && canImg) opts.images = pg.map(p=>p.blob);
+      const arr = await SAMPLE.json(impPrompt(canImg?pg:pg.map(p=>Object.assign({},p)), isText?pasted:""), opts);
+      const list = Array.isArray(arr) ? arr : (arr && Array.isArray(arr.items) ? arr.items : []);
+      for(const x of list){
+        if(!x || !(x.roman || x.devanagari || x.olchiki)) continue;
+        const u = IMP.unit === "__story" ? "st" : IMP.unit !== "auto" ? IMP.unit : (unitsFor(S.lang).some(z=>z.id===x.unit && z.id!=="ol") ? x.unit : "x");
+        const pgN = +x.page || 0, src = isText ? "pasted text" : ((pg[pgN-1]||pg[0]||{}).label || "");
+        const e = impDup({lang:S.lang, id:"i"+Date.now()+Math.random().toString(36).slice(2,6), sel:true, r:String(x.roman||"").trim(), d:String(x.devanagari||"").trim(), s:S.lang==="sat"?String(x.olchiki||"").trim():"",
+          en:String(x.en||"").trim(), hi:String(x.hi||"").trim(), unit:u, ms:x.meaning_source==="page"?"page":"claude", type:x.type||"", page:pgN, src});
+        if(IMP.unit !== "__story" && IMP.entries.some(o => (e.r && norm(o.r)===norm(e.r)) || (!e.r && e.d && norm(o.d)===norm(e.d)))) continue;
+        e.dial = myDial(); if(e.dup && IMP.unit !== "__story") e.sel = false;
+        IMP.entries.push(e); added++;
+      }
+      pg.forEach(p => p.done = true); if(isText) IMP.text = "";
+    }catch(e){
+      if(e && e.code === "cancelled"){ fail = T("Stopped.","रोका गया।"); break; }
+      const m = ERRMSG[e && e.code] || ["Something went wrong — try again.","कुछ गलत हुआ — फिर प्रयास करें।"]; fail = T(m[0], m[1]);
+      if(e && (e.code==="not_granted"||e.code==="sampling_disabled")) SAMPLE = null;
+      break;
+    }
+  }
+  IMP.busy = false; IMP.ctl = null;
+  IMP.status = (added ? T(`Found ${added} entries — check them below.`,`${added} प्रविष्टियाँ मिलीं — नीचे जाँचें।`) : (fail?"":T("No entries found on these pages.","इन पन्नों पर कोई प्रविष्टि नहीं मिली।"))) + (fail?" "+fail:"");
+  render();
+}
+function impCommit(){
+  if(IMP.unit === "__story"){ const L = S.lang, ls = IMP.entries.filter(e => e.sel && (e.r||e.d||e.s));
+    if(!ls.length){ toast(T("Select at least one line","कम से कम एक पंक्ति चुनें")); return; }
+    const t = (IMP.storyTitle||"").trim() || (ls[0].src||T("New story","नई कहानी")).replace(/\.pdf.*$/i,"");
+    const nid = "s"+Date.now(); S.stories = S.stories || [];
+    S.stories.push({id:nid, lang:ls[0].lang||L, title:t, dial:myDial(), src:ls[0].src||"", added:Date.now(), lines:ls.map(e=>({r:e.r, d:e.d, s:e.s, en:e.en, hi:e.hi}))});
+    IMP.entries = IMP.entries.filter(e => !ls.includes(e)); IMP.storyTitle = ""; save(); CUR_STORY = nid; S.view = "story"; render(); window.scrollTo(0,0);
+    toast(T(`Story saved with ${ls.length} lines`,`${ls.length} पंक्तियों की कहानी सहेजी गई`)); return; }
+  const L = S.lang, pick = IMP.entries.filter(e => e.sel && (e.r||e.d) && (e.en||e.hi));
+  const skipped = IMP.entries.filter(e => e.sel).length - pick.length;
+  if(!pick.length){ toast(T("Each entry needs the word and a meaning","हर प्रविष्टि में शब्द और अर्थ चाहिए")); return; }
+  for(const e of pick) S.custom.push({id:"u"+Date.now()+Math.random().toString(36).slice(2,6), lang:e.lang||L, unit:e.unit, added:Date.now(), dial:e.dial||"", r:e.r, d:e.d, s:e.s, en:e.en, hi:e.hi, verified:false, src:e.src||""});
+  IMP.entries = IMP.entries.filter(e => !pick.includes(e));
+  S.wordsUnit = "__mine"; WQ = ""; save(); render();
+  const ln = (pick[0].lang||L), lname = T(LANGS[ln].en, LANGS[ln].hi);
+  const byUnit = {}; pick.forEach(e => byUnit[e.unit] = (byUnit[e.unit]||0) + 1);
+  modal(`<div style="text-align:center;font-size:44px">✅</div><h3 style="text-align:center">${pick.length} ${T("words added to","शब्द जोड़े गए —")} ${lname}</h3>
+    <div class="card">${Object.entries(byUnit).map(([u,n])=>{const x=UNITS.find(z=>z.id===u);return `<div class="row" style="padding:4px 0"><span class="grow">${x?x.ic+" "+T(x.en,x.hi):u}</span><b>${n}</b></div>`;}).join("")}</div>
+    <p class="muted">${T("They are in “My added words” on the Path and in the Words tab, and are open to learn now even if their level is still locked.","ये पाठ में “मेरे जोड़े गए शब्द” और शब्द टैब में हैं, और इनका स्तर बंद होने पर भी अभी सीखे जा सकते हैं।")}${skipped?" "+T(`${skipped} selected entries were left in the list because they need a word and a meaning.`,`${skipped} चुनी प्रविष्टियाँ सूची में रह गईं क्योंकि उनमें शब्द और अर्थ चाहिए।`):""}</p>
+    <button class="btn big leaf" onclick="closeModal();if(S.lang!=='${ln}')S.lang='${ln}';startLesson('__mine')">▶ ${T("Learn them now","अभी सीखें")}</button>
+    <button class="btn big light" style="margin-top:8px" onclick="closeModal();if(S.lang!=='${ln}')S.lang='${ln}';go('words')">📖 ${T("See them in Words","शब्द टैब में देखें")}</button>
+    ${IMP.entries.length?`<button class="btn big ghost" style="margin-top:8px" onclick="closeModal()">${T("Keep reviewing the rest","बाकी जाँचते रहें")}</button>`:""}`);
+}
+
+/* ===================== BOOT ===================== */
+(async function(){
+  render();
+  await idbOpen();
+  for(const k of await aKeys()) HAS.add(k);
+  render();
+  cloudInit();
+  try{ if(window.claude){ SAMPLE = await window.claude.use("sample"); if(SAMPLE){ SLIM = await SAMPLE.limits().catch(()=>null); } if(S.view==="import") render(); } }catch(e){ SAMPLE = null; }
+})();
+</script>
+<script>
+/* Offline support when hosted on its own website (not inside Claude) */
+try{ if("serviceWorker" in navigator && location.protocol === "https:" && !window.claude && window.top === window){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{})); } }catch(e){}
+</script>
+</body>
+</html>
