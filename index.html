@@ -410,6 +410,21 @@ let S = load();
 function load(){ try{ const v = JSON.parse(localStorage.getItem("jb_state")||"null"); return Object.assign({}, DEF, v||{}); }catch(e){ return Object.assign({}, DEF); } }
 function save(){ S.savedAt = Date.now(); try{ localStorage.setItem("jb_state", JSON.stringify(S)); }catch(e){} scheduleSync(); }
 
+/* ===================== COURSE PACK (course-pack.json next to the app) ===================== */
+// When the app is hosted on its own website, words in course-pack.json are shown to every learner.
+let PACK = {custom:[], edits:{}, stories:[], n:0};
+async function loadCoursePack(){
+  try{
+    if(window.claude || !/^https?:/.test(location.protocol)) return;
+    const r = await fetch("course-pack.json", {cache:"no-cache"}); if(!r.ok) return;
+    const j = await r.json(); const st = (j && j.state) || j || {};
+    PACK = {custom:Array.isArray(st.custom)?st.custom:[], edits:st.edits||{}, stories:Array.isArray(st.stories)?st.stories:[], n:0};
+    PACK.n = PACK.custom.length;
+    for(const [k,u] of Object.entries(j.audio||{})){ if(k.startsWith("ref:") && !HAS.has(k)){ try{ await aPut(k, dataUrlToBlob(u)); }catch(e){} } }
+    GLOSS = null; render();
+  }catch(e){}
+}
+
 /* ===================== CLOUD SAVE (your Claude account) ===================== */
 // Words, corrections and progress are kept in your private space in the artifact's store, so they survive the
 // app clearing its browser storage and appear on every device. Voice recordings stay on the device (IndexedDB).
@@ -510,7 +525,9 @@ function items(lang, unit){
     for(const it of SEED){ if(it[0] !== unit) continue; const f = it[4][lang]; if(!f) continue;
       out.push({id:it[1], unit, en:it[2], hi:it[3], r:f[0], d:f[1]||"", s:f[2]||"", nEn:it[5]||"", nHi:it[6]||""}); }
   }
-  out = out.map(o => { const e = S.edits[lang+":"+o.id]; return e ? Object.assign({}, o, e) : o; }).filter(o => !o.hidden);
+  if(unit !== "ol"){ const mineIds = new Set(S.custom.filter(c => c.lang === lang).map(c => c.id));
+    for(const c of PACK.custom){ if(c.lang === lang && c.unit === unit && !mineIds.has(c.id)) out.push(Object.assign({}, c, {course:true})); } }
+  out = out.map(o => { const k = lang+":"+o.id, e = Object.assign({}, PACK.edits[k]||{}, S.edits[k]||{}); return Object.keys(e).length ? Object.assign({}, o, e) : o; }).filter(o => !o.hidden);
   for(const c of S.custom){ if(c.lang === lang && c.unit === unit) out.push(Object.assign({custom:true}, c)); }
   return out;
 }
@@ -630,7 +647,7 @@ function vUnit(){
 function liHtml(o, edit, showUnit){
   const L = S.lang, rk = "ref:"+key(L,o.id);
   return `<div class="li"><div class="grow">${o.s&&!o.letter?`<div class="ol" style="color:var(--leaf)">${esc(o.s)}</div>`:""}
-    <div class="w">${o.letter?`<span class="ol" style="font-size:22px">${esc(o.s)}</span> `:""}${esc(mainWord(o))} ${dialChip(o)} ${o.verified?`<span class="unv ver">✔ ${T("VERIFIED","सत्यापित")}</span>`:""}</div>
+    <div class="w">${o.letter?`<span class="ol" style="font-size:22px">${esc(o.s)}</span> `:""}${esc(mainWord(o))} ${dialChip(o)} ${o.course?`<span class="chip">📚 ${T("course","पाठ्यक्रम")}</span>`:""} ${o.verified?`<span class="unv ver">✔ ${T("VERIFIED","सत्यापित")}</span>`:""}</div>
     <div class="m">${esc(subWord(o))}${subWord(o)?" · ":""}${esc(meaning(o))}${showUnit?` · <span style="color:var(--leaf)">${(u=>u?T(u.en,u.hi):"")(UNITS.find(u=>u.id===o.unit))}</span>`:""}${o.custom&&boxOf(L,o.id)===0?` · <b style="color:var(--clay)">${T("new","नया")}</b>`:""}</div></div>
     <button class="ibtn ${HAS.has(rk)?"has":""}" onclick="${HAS.has(rk)?`play('${rk}')`:`recRef('${o.id}')`}" title="speaker">${HAS.has(rk)?"🔊":"🎙"}</button>
     ${edit?`<button class="ibtn" onclick="editItem('${o.id}','${o.unit}')">✎</button>`:""}</div>`;
@@ -868,7 +885,8 @@ function finishQ(q){
 let CUR_STORY = null;
 function seedStories(L){ const c = items(L, "c"); if(!c.length) return [];
   return [{id:"seed-c", lang:L, seed:true, title:"Johar! A first meeting", titleHi:"जोहार! पहली मुलाक़ात", lines:c.map(o=>({r:o.r, d:o.d, s:o.s, en:o.en, hi:o.hi}))}]; }
-function storiesFor(L){ return seedStories(L).concat((S.stories||[]).filter(s => s.lang === L)); }
+function storiesFor(L){ const own = (S.stories||[]).filter(s => s.lang === L), ids = new Set(own.map(s=>s.id));
+  return seedStories(L).concat(PACK.stories.filter(s => s.lang === L && !ids.has(s.id)).map(s => Object.assign({}, s, {course:true}))).concat(own); }
 function getStory(id){ return storiesFor(S.lang).find(s => s.id === id); }
 function storyItems(st){ return st.lines.map((ln,i) => Object.assign({id:"st-"+st.id+"-"+i, unit:"st", story:st.id}, ln)); }
 function vStories(){
@@ -1131,6 +1149,10 @@ function vSettings(){
       <p class="muted">${T("Export a backup file (includes all voice recordings, corrections and added words) — share it with other learners in your community so they get the same verified course.","बैकअप फ़ाइल निर्यात करें (सभी आवाज़ें, सुधार और जोड़े गए शब्द शामिल) — इसे अपने समुदाय के अन्य सीखने वालों से साझा करें।")}</p>
       <div class="row wrapr"><button class="btn leaf grow" onclick="doExport(false)">⬇ ${T("Export everything","सब निर्यात करें")}</button>
       <button class="btn light grow" onclick="doExport(true)">⬇ ${T("Course pack only","सिर्फ़ पाठ्यक्रम")}</button></div>
+      <div class="note" style="margin-top:10px">🌐 <b>${T("Show your words on the website for everyone","अपने शब्द वेबसाइट पर सबके लिए दिखाएँ")}</b><br>
+        ${T("1. Tap “Course pack only” (it saves <b>course-pack.json</b>) or “Copy course pack”.<br>2. Upload that file to your GitHub repository (or create a file named course-pack.json and paste).<br>3. Everyone who opens the website then sees these words.","1. “सिर्फ़ पाठ्यक्रम” दबाएँ (यह <b>course-pack.json</b> सहेजता है) या “पाठ्यक्रम कॉपी करें”।<br>2. वह फ़ाइल अपनी GitHub रिपॉज़िटरी में अपलोड करें (या course-pack.json नाम की फ़ाइल बनाकर पेस्ट करें)।<br>3. वेबसाइट खोलने वाले सभी लोग ये शब्द देखेंगे।")}
+        <button class="btn light sm" style="margin-top:8px" onclick="copyPack()">📋 ${T("Copy course pack","पाठ्यक्रम कॉपी करें")}</button>
+        ${PACK.n?`<div style="margin-top:8px">✅ ${PACK.n} ${T("course words loaded from course-pack.json on this website.","शब्द इस वेबसाइट की course-pack.json से लोड हुए।")}</div>`:""}</div>
       <label class="filebtn">⬆ ${T("Import a backup or course pack","बैकअप या पाठ्यक्रम आयात करें")}<input type="file" accept=".json,application/json" onchange="doImport(this)"></label></div>
     <div class="card"><b>${T("Reset","रीसेट")}</b><p class="muted">${T("Clears XP, streak and review progress for","XP, लगातार दिन और प्रगति मिटाएँ —")} ${T(LANGS[L].en,LANGS[L].hi)}. ${T("Your words and recordings stay.","आपके शब्द और रिकॉर्डिंग बनी रहेंगी।")}</p>
       <button class="btn ghost" onclick="resetLang()">${T("Reset progress","प्रगति रीसेट करें")}</button></div>
@@ -1143,13 +1165,21 @@ async function doExport(packOnly){
   toast(T("Preparing file…","फ़ाइल तैयार हो रही है…"));
   const keys = (await aKeys()).filter(k => !packOnly || k.startsWith("ref:"));
   const audio = {}; for(const k of keys){ const b = await aGet(k); if(b){ const d = await b64(b); if(d) audio[k] = d; } }
-  const state = packOnly ? {edits:S.edits, custom:S.custom} : S;
+  const state = packOnly ? {edits:S.edits, custom:S.custom, stories:S.stories||[]} : S;
   const json = JSON.stringify({app:"johar-bhasha", v:1, pack:packOnly, date:new Date().toISOString(), state, audio});
-  const name = (packOnly ? "johar-bhasha-course-pack-" : "johar-bhasha-backup-") + todayStr() + ".json";
+  const name = packOnly ? "course-pack.json" : "johar-bhasha-backup-" + todayStr() + ".json";
+  LAST_EXPORT = json;
   try{ const dl = window.claude && await Promise.race([window.claude.use("downloads"), new Promise(r=>setTimeout(()=>r(null),3000))]);
     if(dl){ await dl.save({filename:name, data:json, mimeType:"application/json"}); toast(T("Saved ✓","सहेजा गया ✓")); return; } }catch(e){ if(e && /declin|cancel|reject/i.test(String(e.message||e))){ toast(T("Download cancelled","डाउनलोड रद्द")); return; } }
   try{ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json],{type:"application/json"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast(T("Download started","डाउनलोड शुरू")); }
   catch(e){ toast(T("Download not available here","यहाँ डाउनलोड उपलब्ध नहीं")); }
+}
+let LAST_EXPORT = "";
+async function copyPack(){
+  const audio = {}; for(const k of (await aKeys()).filter(k => k.startsWith("ref:"))){ const b = await aGet(k); if(b){ const d = await b64(b); if(d) audio[k] = d; } }
+  const json = JSON.stringify({app:"johar-bhasha", v:1, pack:true, date:new Date().toISOString(), state:{edits:S.edits, custom:S.custom, stories:S.stories||[]}, audio});
+  try{ await navigator.clipboard.writeText(json); toast(T("Copied — paste it into course-pack.json on GitHub","कॉपी हुआ — GitHub पर course-pack.json में पेस्ट करें")); }
+  catch(e){ toast(T("Copy not allowed here — use the download button","यहाँ कॉपी की अनुमति नहीं — डाउनलोड बटन इस्तेमाल करें")); }
 }
 function dataUrlToBlob(u){ const [h, b] = u.split(","); const mime = (h.match(/data:([^;]+)/)||[])[1] || "audio/webm";
   const bin = atob(b); const arr = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i); return new Blob([arr], {type:mime}); }
@@ -1387,7 +1417,7 @@ function impCommit(){
   await idbOpen();
   for(const k of await aKeys()) HAS.add(k);
   render();
-  cloudInit();
+  cloudInit(); loadCoursePack();
   try{ if(window.claude){ SAMPLE = await window.claude.use("sample"); if(SAMPLE){ SLIM = await SAMPLE.limits().catch(()=>null); } if(S.view==="import") render(); } }catch(e){ SAMPLE = null; }
 })();
 </script>
