@@ -1149,11 +1149,12 @@ function vSettings(){
       <p class="muted">${T("Export a backup file (includes all voice recordings, corrections and added words) — share it with other learners in your community so they get the same verified course.","बैकअप फ़ाइल निर्यात करें (सभी आवाज़ें, सुधार और जोड़े गए शब्द शामिल) — इसे अपने समुदाय के अन्य सीखने वालों से साझा करें।")}</p>
       <div class="row wrapr"><button class="btn leaf grow" onclick="doExport(false)">⬇ ${T("Export everything","सब निर्यात करें")}</button>
       <button class="btn light grow" onclick="doExport(true)">⬇ ${T("Course pack only","सिर्फ़ पाठ्यक्रम")}</button></div>
-      <div class="note" style="margin-top:10px">🌐 <b>${T("Show your words on the website for everyone","अपने शब्द वेबसाइट पर सबके लिए दिखाएँ")}</b><br>
+      ${!window.claude ? (PACK.n?`<div class="note" style="margin-top:10px">✅ ${PACK.n} ${T("course words loaded from course-pack.json on this website.","शब्द इस वेबसाइट की course-pack.json से लोड हुए।")}</div>`:"") : `<div class="note" style="margin-top:10px">🌐 <b>${T("Show your words on the website for everyone","अपने शब्द वेबसाइट पर सबके लिए दिखाएँ")}</b><br>
         ${T("1. Tap “Course pack only” (it saves <b>course-pack.json</b>) or “Copy course pack”.<br>2. Upload that file to your GitHub repository (or create a file named course-pack.json and paste).<br>3. Everyone who opens the website then sees these words.","1. “सिर्फ़ पाठ्यक्रम” दबाएँ (यह <b>course-pack.json</b> सहेजता है) या “पाठ्यक्रम कॉपी करें”।<br>2. वह फ़ाइल अपनी GitHub रिपॉज़िटरी में अपलोड करें (या course-pack.json नाम की फ़ाइल बनाकर पेस्ट करें)।<br>3. वेबसाइट खोलने वाले सभी लोग ये शब्द देखेंगे।")}
         <button class="btn light sm" style="margin-top:8px" onclick="copyPack()">📋 ${T("Copy course pack","पाठ्यक्रम कॉपी करें")}</button>
-        ${PACK.n?`<div style="margin-top:8px">✅ ${PACK.n} ${T("course words loaded from course-pack.json on this website.","शब्द इस वेबसाइट की course-pack.json से लोड हुए।")}</div>`:""}</div>
+</div>`}
       <label class="filebtn">⬆ ${T("Import a backup or course pack","बैकअप या पाठ्यक्रम आयात करें")}<input type="file" accept=".json,application/json" onchange="doImport(this)"></label></div>
+    ${adminCard()}
     <div class="card"><b>${T("Reset","रीसेट")}</b><p class="muted">${T("Clears XP, streak and review progress for","XP, लगातार दिन और प्रगति मिटाएँ —")} ${T(LANGS[L].en,LANGS[L].hi)}. ${T("Your words and recordings stay.","आपके शब्द और रिकॉर्डिंग बनी रहेंगी।")}</p>
       <button class="btn ghost" onclick="resetLang()">${T("Reset progress","प्रगति रीसेट करें")}</button></div>
     <div class="card"><b>🌿 ${T("About","परिचय")}</b><p class="muted">${T("Johar Bhasha teaches Ho, Mundari and Santali (Munda languages) and Oraon/Kurukh (a Dravidian language) of Jharkhand through 5 levels: Basic → Elementary → Intermediate → Advanced → Fluent. Starter content is a draft; real accuracy comes from the voices of native speakers you record.","जोहार भाषा झारखंड की हो, मुंडारी, संथाली (मुंडा भाषाएँ) और उराँव/कुड़ुख (द्रविड़ भाषा) 5 स्तरों में सिखाती है: बुनियादी → प्रारंभिक → मध्यम → उन्नत → धाराप्रवाह। शुरुआती सामग्री प्रारूप है; असली शुद्धता आपके द्वारा रिकॉर्ड किए गए मूल वक्ताओं की आवाज़ से आती है।")}</p></div>`;
@@ -1178,7 +1179,7 @@ let LAST_EXPORT = "";
 async function copyPack(){
   const audio = {}; for(const k of (await aKeys()).filter(k => k.startsWith("ref:"))){ const b = await aGet(k); if(b){ const d = await b64(b); if(d) audio[k] = d; } }
   const json = JSON.stringify({app:"johar-bhasha", v:1, pack:true, date:new Date().toISOString(), state:{edits:S.edits, custom:S.custom, stories:S.stories||[]}, audio});
-  try{ await navigator.clipboard.writeText(json); toast(T("Copied — paste it into course-pack.json on GitHub","कॉपी हुआ — GitHub पर course-pack.json में पेस्ट करें")); }
+  try{ await navigator.clipboard.writeText(json); toast(T("Copied "+S.custom.length+" words — now open your website → More → Admin → paste","कॉपी हुए "+S.custom.length+" शब्द — अब वेबसाइट → और → एडमिन → पेस्ट करें")); }
   catch(e){ toast(T("Copy not allowed here — use the download button","यहाँ कॉपी की अनुमति नहीं — डाउनलोड बटन इस्तेमाल करें")); }
 }
 function dataUrlToBlob(u){ const [h, b] = u.split(","); const mime = (h.match(/data:([^;]+)/)||[])[1] || "audio/webm";
@@ -1408,7 +1409,110 @@ function impCommit(){
     <p class="muted">${T("They are in “My added words” on the Path and in the Words tab, and are open to learn now even if their level is still locked.","ये पाठ में “मेरे जोड़े गए शब्द” और शब्द टैब में हैं, और इनका स्तर बंद होने पर भी अभी सीखे जा सकते हैं।")}${skipped?" "+T(`${skipped} selected entries were left in the list because they need a word and a meaning.`,`${skipped} चुनी प्रविष्टियाँ सूची में रह गईं क्योंकि उनमें शब्द और अर्थ चाहिए।`):""}</p>
     <button class="btn big leaf" onclick="closeModal();if(S.lang!=='${ln}')S.lang='${ln}';startLesson('__mine')">▶ ${T("Learn them now","अभी सीखें")}</button>
     <button class="btn big light" style="margin-top:8px" onclick="closeModal();if(S.lang!=='${ln}')S.lang='${ln}';go('words')">📖 ${T("See them in Words","शब्द टैब में देखें")}</button>
+    <button class="btn big light" style="margin-top:8px" onclick="copyPack()">🌐 ${T("Copy for the website","वेबसाइट के लिए कॉपी करें")}</button>
     ${IMP.entries.length?`<button class="btn big ghost" style="margin-top:8px" onclick="closeModal()">${T("Keep reviewing the rest","बाकी जाँचते रहें")}</button>`:""}`);
+}
+
+
+/* ===================== ADMIN: PUBLISH TO THE WEBSITE (GitHub) ===================== */
+// Only on the hosted website. The GitHub token is stored only in this browser and is never exported or synced.
+function onWebsite(){ return !window.claude && /^https?:/.test(location.protocol) && location.hostname !== "localhost" || /[?&#]admin-test/.test(location.href); }
+function ghRepo(){ let g = {}; try{ g = JSON.parse(localStorage.getItem("jb_gh")||"{}"); }catch(e){}
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/), seg = location.pathname.split("/").filter(Boolean)[0];
+  return {token:g.token||"", owner:g.owner||(m?m[1]:"sumitcreate"), repo:g.repo||seg||"johar-bhasha", branch:g.branch||"main"}; }
+function ghSave(g){ try{ localStorage.setItem("jb_gh", JSON.stringify(g)); }catch(e){ toast(T("Couldn't save on this device","इस डिवाइस पर सहेजा नहीं जा सका")); } }
+let ADM = {open:false, busy:false, msg:"", preview:null};
+function adminCard(){
+  if(window.claude) return `<div class="card"><b>🌐 ${T("Publish new words to the website","नए शब्द वेबसाइट पर प्रकाशित करें")}</b>
+    <p class="muted" style="margin:6px 0 8px">${T("After reading PDFs or photos here, tap Copy, then open your website → More → Admin → Paste & publish.","यहाँ PDF या फ़ोटो पढ़ने के बाद कॉपी दबाएँ, फिर अपनी वेबसाइट → और → एडमिन → पेस्ट और प्रकाशित करें खोलें।")}</p>
+    <button class="btn leaf" onclick="copyPack()">📋 ${T("Copy all my words for the website","वेबसाइट के लिए मेरे सभी शब्द कॉपी करें")}</button></div>`;
+  if(!onWebsite()) return "";
+  const g = ghRepo();
+  if(!ADM.open) return `<div class="card row"><div class="grow"><b>🔐 ${T("Admin","एडमिन")}</b><div class="muted">${T("For the course owner: publish new words to this website","पाठ्यक्रम स्वामी के लिए: इस वेबसाइट पर नए शब्द प्रकाशित करें")}</div></div>
+    <button class="btn sm light" onclick="ADM.open=true;render()">${T("Open","खोलें")}</button></div>`;
+  return `<div class="card" style="border:2px solid var(--leaf2)"><div class="row"><b class="grow">🔐 ${T("Admin · publish to website","एडमिन · वेबसाइट पर प्रकाशित करें")}</b><button class="x" onclick="ADM.open=false;render()">✕</button></div>
+    <p class="muted" style="margin:6px 0">${T("Repository","रिपॉज़िटरी")}: <b>${esc(g.owner)}/${esc(g.repo)}</b> · ${T("currently","अभी")} ${PACK.n} ${T("course words","पाठ्यक्रम शब्द")}</p>
+    ${g.token ? `<div class="row"><span class="unv ver">✔ ${T("GITHUB KEY SAVED ON THIS PHONE","GITHUB कुंजी इस फ़ोन पर सहेजी")}</span><span class="grow"></span><button class="btn sm light" onclick="ghForget()">${T("Forget key","कुंजी हटाएँ")}</button></div>`
+      : `<label class="f">${T("GitHub access key (fine-grained token)","GitHub एक्सेस कुंजी (fine-grained token)")}</label>
+        <input class="inp" id="gh_tok" type="password" autocomplete="off" placeholder="github_pat_…">
+        <details style="margin-top:6px;font-size:13px"><summary>${T("How to get the key (2 minutes)","कुंजी कैसे पाएँ (2 मिनट)")}</summary>
+          <ol style="padding-left:18px;line-height:1.5">
+          <li>${T("Open","खोलें")} <b>github.com/settings/personal-access-tokens/new</b></li>
+          <li>${T("Name: Johar Bhasha. Expiration: 1 year.","नाम: Johar Bhasha. समाप्ति: 1 वर्ष।")}</li>
+          <li>${T("Repository access → Only select repositories → johar-bhasha","Repository access → Only select repositories → johar-bhasha")}</li>
+          <li>${T("Permissions → Repository → Contents → Read and write","Permissions → Repository → Contents → Read and write")}</li>
+          <li>${T("Generate token, copy it and paste it here.","Generate token दबाएँ, कॉपी करें और यहाँ पेस्ट करें।")}</li></ol></details>
+        <button class="btn sm leaf" style="margin-top:8px" onclick="ghSetToken()">${T("Save key on this phone","इस फ़ोन पर कुंजी सहेजें")}</button>`}
+    <label class="f" style="margin-top:14px">📋 ${T("Paste the words copied from the Claude version","Claude संस्करण से कॉपी किए शब्द पेस्ट करें")}</label>
+    <textarea class="inp" id="adm_paste" rows="4" placeholder='{"app":"johar-bhasha", …}' oninput="ADM.preview=null"></textarea>
+    <label class="row" style="margin-top:8px;font-size:14px"><input type="checkbox" id="adm_local" style="width:20px;height:20px"> ${T("Also include words I added on this phone","इस फ़ोन पर जोड़े मेरे शब्द भी शामिल करें")} (${S.custom.length})</label>
+    ${ADM.preview?`<div class="note" style="margin-top:10px">${T("Ready","तैयार")}: <b>+${ADM.preview.added}</b> ${T("new","नए")}, <b>${ADM.preview.updated}</b> ${T("updated","अद्यतन")}, ${ADM.preview.stories} ${T("stories","कहानियाँ")} → <b>${ADM.preview.total}</b> ${T("words in total","कुल शब्द")}</div>`:""}
+    <div class="row" style="margin-top:10px">
+      ${ADM.preview?`<button class="btn big leaf grow" ${ADM.busy||!g.token?"disabled":""} onclick="admPublish()">🚀 ${T("Publish to website","वेबसाइट पर प्रकाशित करें")}</button>`
+        :`<button class="btn big grow" ${ADM.busy?"disabled":""} onclick="admPrepare()">${T("Check pasted words","पेस्ट किए शब्द जाँचें")}</button>`}</div>
+    ${ADM.msg?`<p class="muted" style="margin-top:8px">${esc(ADM.msg)}</p>`:""}
+    <p class="muted" style="font-size:12px;margin-top:8px">${T("The key stays only in this phone's browser. It is never included in backups or course packs. Learners never see this unless they have your key.","कुंजी सिर्फ़ इस फ़ोन के ब्राउज़र में रहती है। यह बैकअप या पाठ्यक्रम में कभी शामिल नहीं होती।")}</p></div>`;
+}
+function ghSetToken(){ const v = (document.getElementById("gh_tok").value||"").trim();
+  if(!/^(github_pat_|ghp_)/.test(v)){ toast(T("That doesn't look like a GitHub token","यह GitHub टोकन जैसा नहीं लगता")); return; }
+  const g = ghRepo(); g.token = v; ghSave(g); render(); toast(T("Key saved on this phone","कुंजी इस फ़ोन पर सहेजी गई")); }
+function ghForget(){ confirmBox(T("Remove the GitHub key from this phone?","इस फ़ोन से GitHub कुंजी हटाएँ?"), () => { const g = ghRepo(); g.token = ""; ghSave(g); render(); }); }
+function packOf(raw){ const j = typeof raw === "string" ? JSON.parse(raw) : raw; const st = (j && j.state) || j || {};
+  if(!Array.isArray(st.custom)) throw new Error("no words"); return {custom:st.custom, edits:st.edits||{}, stories:Array.isArray(st.stories)?st.stories:[], audio:j.audio||{}}; }
+function mergePacks(base, add){
+  const k = w => (w.lang||"")+":"+w.id, m = new Map(base.custom.map(w => [k(w), w])); let added = 0, updated = 0;
+  for(const w of add.custom){ if(!w || !w.id || !w.lang) continue; const kk = k(w); const clean = Object.assign({}, w); delete clean.custom; delete clean.course;
+    if(m.has(kk)){ if(JSON.stringify(m.get(kk)) !== JSON.stringify(clean)) updated++; } else added++; m.set(kk, clean); }
+  const sm = new Map(base.stories.map(s => [s.lang+":"+s.id, s])); for(const s of add.stories) sm.set(s.lang+":"+s.id, s);
+  const audio = Object.assign({}, base.audio||{}); for(const [kk,v] of Object.entries(add.audio||{})) if(kk.startsWith("ref:")) audio[kk] = v;
+  return {pack:{custom:[...m.values()], edits:Object.assign({}, base.edits, add.edits), stories:[...sm.values()], audio}, added, updated}; }
+let ADM_NEXT = null;
+async function admPrepare(){
+  const txt = (document.getElementById("adm_paste").value||"").trim(), withLocal = document.getElementById("adm_local").checked;
+  let add = {custom:[], edits:{}, stories:[], audio:{}};
+  try{ if(txt) add = packOf(txt); }catch(e){ ADM.msg = T("The pasted text isn't a Johar Bhasha word list. Copy it again from the Claude version.","पेस्ट किया टेक्स्ट जोहार भाषा शब्द-सूची नहीं है। Claude संस्करण से फिर कॉपी करें।"); render(); return; }
+  if(withLocal){ add.custom = add.custom.concat(S.custom.map(w => Object.assign({}, w))); add.stories = add.stories.concat(S.stories||[]); add.edits = Object.assign({}, add.edits, S.edits); }
+  if(!add.custom.length && !add.stories.length){ ADM.msg = T("Nothing to publish yet — paste the copied words first.","अभी प्रकाशित करने को कुछ नहीं — पहले कॉपी किए शब्द पेस्ट करें।"); render(); return; }
+  ADM.busy = true; ADM.msg = T("Reading the current word list from GitHub…","GitHub से मौजूदा शब्द-सूची पढ़ रहे हैं…"); render();
+  try{
+    const cur = await ghGetPack();
+    const r = mergePacks(cur.pack, add); ADM_NEXT = {pack:r.pack, sha:cur.sha};
+    ADM.preview = {added:r.added, updated:r.updated, stories:r.pack.stories.length, total:r.pack.custom.length}; ADM.msg = "";
+  }catch(e){ ADM.msg = ghErr(e); }
+  ADM.busy = false; render(); if(txt){ const t = document.getElementById("adm_paste"); if(t) t.value = txt; }
+}
+function ghErr(e){ const s = e && e.status;
+  return s === 401 ? T("GitHub refused the key. Make a new token and save it again.","GitHub ने कुंजी अस्वीकार की। नया टोकन बनाकर फिर सहेजें।")
+    : s === 403 || s === 404 ? T("The key can't write to this repository. Check: only johar-bhasha selected, Contents = Read and write.","कुंजी इस रिपॉज़िटरी में नहीं लिख सकती। जाँचें: सिर्फ़ johar-bhasha चुना हो, Contents = Read and write।")
+    : s === 409 || s === 422 ? T("The word list changed on GitHub meanwhile. Tap 'Check pasted words' again.","इस बीच GitHub पर शब्द-सूची बदल गई। 'पेस्ट किए शब्द जाँचें' फिर दबाएँ।")
+    : T("Couldn't reach GitHub. Check the internet and try again.","GitHub से संपर्क नहीं हो सका। इंटरनेट जाँचकर फिर प्रयास करें।"); }
+async function gh(path, opt){ const g = ghRepo(); if(!g.token){ const e = new Error("no token"); e.status = 401; throw e; }
+  const r = await fetch("https://api.github.com/repos/"+g.owner+"/"+g.repo+path, Object.assign({headers:{"Authorization":"Bearer "+g.token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"}}, opt||{}));
+  if(!r.ok && r.status !== 404){ const e = new Error("github "+r.status); e.status = r.status; throw e; } return r; }
+async function ghGetPack(){
+  const g = ghRepo(), r = await gh("/contents/course-pack.json?ref="+encodeURIComponent(g.branch)+"&t="+Date.now());
+  if(r.status === 404) return {sha:null, pack:{custom:[], edits:{}, stories:[], audio:{}}};
+  const meta = await r.json(); let txt = "";
+  if(meta.content && meta.encoding === "base64") txt = new TextDecoder().decode(Uint8Array.from(atob(meta.content.replace(/\n/g,"")), c => c.charCodeAt(0)));
+  else { const raw = await fetch(meta.download_url+"?t="+Date.now(), {cache:"no-store"}); txt = await raw.text(); }
+  let pack; try{ pack = packOf(txt); }catch(e){ pack = {custom:[], edits:{}, stories:[], audio:{}}; }
+  return {sha:meta.sha, pack};
+}
+function b64utf8(str){ const bytes = new TextEncoder().encode(str); let bin = ""; for(let i=0;i<bytes.length;i+=0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000)); return btoa(bin); }
+async function admPublish(){
+  if(!ADM_NEXT) return; ADM.busy = true; ADM.msg = T("Publishing to GitHub…","GitHub पर प्रकाशित हो रहा है…"); render();
+  try{
+    const p = ADM_NEXT.pack, g = ghRepo();
+    const body = JSON.stringify({app:"johar-bhasha", v:1, pack:true, date:new Date().toISOString(), state:{custom:p.custom, edits:p.edits, stories:p.stories}, audio:p.audio});
+    const req = {message:"Update course words ("+p.custom.length+" words) from the Johar Bhasha admin", content:b64utf8(body), branch:g.branch};
+    if(ADM_NEXT.sha) req.sha = ADM_NEXT.sha;
+    const r = await gh("/contents/course-pack.json", {method:"PUT", body:JSON.stringify(req)});
+    if(!r.ok){ const e = new Error("put"); e.status = r.status; throw e; }
+    PACK = {custom:p.custom, edits:p.edits, stories:p.stories, n:p.custom.length}; GLOSS = null;
+    ADM.preview = null; ADM_NEXT = null; ADM.msg = T("✅ Published! Everyone will see the new words within 1–2 minutes.","✅ प्रकाशित! 1–2 मिनट में सभी को नए शब्द दिखेंगे।");
+    sfx("done");
+  }catch(e){ ADM.msg = ghErr(e); }
+  ADM.busy = false; render();
 }
 
 /* ===================== BOOT ===================== */
